@@ -1,0 +1,4 @@
+{
+	"prevent-request-for-stopped-server.toast.title": "已阻止对已关闭服务器的调用",
+	"prevent-request-for-stopped-server.toast.description": "线程“%s”在整合服务器关闭期间或关闭后尝试调用 %s。该请求已被取消，详细信息已写入日志。"
+}

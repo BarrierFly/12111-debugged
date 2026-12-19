@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "people.fly.client.litematicaeasyplace.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "people.fly.client.litematicaeasyplace.mixin.LitematicaEasyPlaceMixinPlugin",
+	"client": [
+		"ConfigBooleanMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

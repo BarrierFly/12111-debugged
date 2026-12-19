@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "people.fly.client.viafabricaoutodebug.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "people.fly.client.viafabricaoutodebug.mixin.ViaFabricAutoDebugMixinPlugin",
+	"client": [
+		"AbstractFabricVersionProviderMixin",
+		"ProtocolUtilsMixin",
+		"ProtocolAutoDetectorMixin",
+		"ClientLoginNetworkHandlerMixin",
+		"ClientCommonNetworkHandlerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

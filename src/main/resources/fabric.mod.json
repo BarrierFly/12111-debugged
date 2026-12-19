@@ -1,0 +1,86 @@
+{
+	"schemaVersion": 1,
+	"id": "12111-debugged",
+	"version": "${version}",
+	"name": "1.21.11 debugged",
+	"description": "Unified client-side debugging toolkit for Minecraft 1.21.11: entity render crash guards and reload audits, entity sync checking, stopped-server request protection, shader fallback, GL error chat, process details (resource reload, world save and optional Xaero's World Map loading details), firework use monitoring (client observer only; server-side detection disabled as in firework-use-monitor 1.1.1), inventory slot click/pickup highlighting with mismatch warnings, optional Litematica easy-place-mode trigger notifications (hotkey / config GUI / config file / other mod) and optional ViaFabric auto-mode version mismatch diagnostics (disconnect screen, chat and log). All features share one JSON config (config/12111-debugged.json) with an optional Mod Menu / Cloth Config screen.",
+	"authors": [
+		"people.fly",
+		"ZCode",
+		"peoplecanfly",
+		"OpenCode"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/12111-debugged/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"people.fly.OneTwoOneOneOneDebugged"
+		],
+		"client": [
+			"people.fly.client.OneTwoOneOneOneDebuggedClient"
+		],
+		"modmenu": [
+			"people.fly.client.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "entity_render_debugger.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "entity-sync-debug.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "prevent-request-for-stopped-server.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "shader_fallback.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "gl_error_chat.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "process-details.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "firework_use_monitor.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "slot_click_debug.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "litematica_easy_place.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "viafabric_auto_debug.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"suggests": {
+		"modmenu": "*",
+		"cloth-config": "*",
+		"xaeroworldmap": ">=1.40.16",
+		"litematica": "*",
+		"malilib": "*",
+		"viafabric": "*",
+		"viafabric-mc12111": "*",
+		"viaversion": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

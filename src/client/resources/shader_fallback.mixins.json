@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.minecraft.client.gl",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ShaderLoaderCacheMixin",
+		"ShaderLoaderMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

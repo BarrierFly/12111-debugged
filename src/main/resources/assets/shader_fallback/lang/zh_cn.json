@@ -1,0 +1,5 @@
+{
+	"shader_fallback.toast.title": "着色器回退",
+	"shader_fallback.toast.shader": "着色器 %s 加载失败，已改用原版着色器。",
+	"shader_fallback.toast.post_effect": "后处理 %s 加载失败，已改用原版后处理。"
+}

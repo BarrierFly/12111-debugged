@@ -1,0 +1,5 @@
+{
+	"shader_fallback.toast.title": "Shader fallback",
+	"shader_fallback.toast.shader": "Shader %s failed to load, using the vanilla shader instead.",
+	"shader_fallback.toast.post_effect": "Post effect %s failed to load, using the vanilla post effect instead."
+}

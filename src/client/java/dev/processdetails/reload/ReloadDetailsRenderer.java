@@ -1,0 +1,205 @@
+package dev.processdetails.reload;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.resource.ResourceReload;
+import net.minecraft.resource.ResourceReloader;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
+import net.minecraft.util.Util;
+import net.minecraft.util.math.ColorHelper;
+import net.minecraft.util.math.MathHelper;
+import dev.processdetails.ProcessDetails;
+import dev.processdetails.TextLayout;
+import dev.processdetails.mixin.SimpleReloadInstanceAccessor;
+import people.fly.config.DebuggedConfig;
+
+/**
+ * Renders two detail lines right below the vanilla reload progress bar:
+ * stage/percentage/elapsed time, and task counts plus pending reloaders.
+ */
+public final class ReloadDetailsRenderer {
+	private static final int MAX_PENDING_NAMES = 3;
+	private static final int LINE_SPACING = 1;
+	private static final int BAR_TEXT_GAP = 5;
+	private static final int DETAIL_COLOR = 0xFF8A8A99;
+	private static final int WARN_COLOR = 0xFFE0B050;
+
+	private static final long FAILURE_LOG_INTERVAL_MS = 2000L;
+
+	private static ResourceReload trackedReload;
+	private static long reloadStartTime = -1L;
+	private static boolean loggedFirstFrame;
+	private static final Map<String, Long> LAST_FAILURE_LOG = new HashMap<>();
+
+	private ReloadDetailsRenderer() {
+	}
+
+	public static void render(DrawContext graphics, ResourceReload reload, float smoothProgress, int barBottom, float opacity) {
+		DebuggedConfig.ProcessDetailsConfig config = DebuggedConfig.get().processDetails;
+		if (!config.enabled || !config.reloadDetails) {
+			return;
+		}
+		int alpha = MathHelper.clamp((int) (opacity * 255.0F), 0, 255);
+		if (alpha <= 0) {
+			return;
+		}
+
+		// Vanilla's font renderer treats an alpha channel below 4 as opaque,
+		// which would make the text pop in fully bright during fades.
+		int color = ColorHelper.getArgb(Math.max(alpha, 4), 255, 255, 255);
+
+		TextRenderer font = MinecraftClient.getInstance().textRenderer;
+
+		long now = Util.getMeasuringTimeMs();
+		if (trackedReload != reload) {
+			trackedReload = reload;
+			reloadStartTime = now;
+		}
+		float elapsedSeconds = (now - reloadStartTime) / 1000.0F;
+
+		if (!loggedFirstFrame) {
+			loggedFirstFrame = true;
+			ProcessDetails.LOGGER.info(
+					"Reload details first frame: reload={}, simpleReloadInstance={}, opacity={}, barBottom={}, guiHeight={}, font={}",
+					describe(reload), reload instanceof SimpleReloadInstanceAccessor, opacity, barBottom,
+					graphics.getScaledWindowHeight(), font);
+		}
+
+		int y = barBottom + BAR_TEXT_GAP;
+		List<TextLayout.Line> lines = new ArrayList<>();
+
+		Text stageLine = Text.translatable(
+				"process-details.reload.stage",
+				Text.translatable(stageTranslationKey(reload)),
+				Math.round(smoothProgress * 100.0F),
+				String.format(Locale.ROOT, "%.1fs", elapsedSeconds)
+		);
+		lines.add(new TextLayout.Line(stageLine, color));
+
+		try {
+			Text taskLine = buildTaskLine(reload);
+			if (taskLine != null) {
+				lines.add(new TextLayout.Line(taskLine, color));
+			}
+		} catch (Throwable failure) {
+			logFailure("tasks", failure);
+		}
+
+		try {
+			AtlasStatus.appendLines(lines, ColorHelper.withAlpha(Math.max(alpha, 4), DETAIL_COLOR));
+		} catch (Throwable failure) {
+			logFailure("atlas", failure);
+		}
+
+		try {
+			appendGpuLines(lines, reload, alpha);
+		} catch (Throwable failure) {
+			logFailure("gpu", failure);
+		}
+
+		try {
+			ColormapStatus.appendLines(lines, reload, ColorHelper.withAlpha(Math.max(alpha, 4), DETAIL_COLOR),
+					ColorHelper.withAlpha(Math.max(alpha, 4), ColormapStatus.MISSING_COLOR));
+		} catch (Throwable failure) {
+			logFailure("colormap", failure);
+		}
+
+		try {
+			TextLayout.drawCenteredBlock(graphics, font, y, LINE_SPACING, lines);
+		} catch (Throwable failure) {
+			logFailure("draw", failure);
+			return;
+		}
+
+		ProcessDetails.LOGGER.debug("Reload details submitted {} line(s) at y={}", lines.size(), y);
+	}
+
+	private static void appendGpuLines(List<TextLayout.Line> lines, ResourceReload reload, int alpha) {
+		List<Text> gpuLines = new ArrayList<>();
+		GpuWarnlistStatus.appendLines(gpuLines, reload);
+		int warnColor = ColorHelper.withAlpha(Math.max(alpha, 4), WARN_COLOR);
+		int detailColor = ColorHelper.withAlpha(Math.max(alpha, 4), DETAIL_COLOR);
+		for (int i = 0; i < gpuLines.size(); i++) {
+			int lineColor = i == 0 ? warnColor : detailColor;
+			lines.add(new TextLayout.Line(gpuLines.get(i), lineColor).gapBefore(i == 0 ? 4 : 0));
+		}
+	}
+
+	private static void logFailure(String section, Throwable failure) {
+		long now = Util.getMeasuringTimeMs();
+		Long lastLogged = LAST_FAILURE_LOG.get(section);
+		if (lastLogged == null || now - lastLogged >= FAILURE_LOG_INTERVAL_MS) {
+			LAST_FAILURE_LOG.put(section, now);
+			ProcessDetails.LOGGER.error("Reload detail section '{}' failed; its lines are missing this frame", section, failure);
+		}
+	}
+
+	private static String describe(ResourceReload reload) {
+		return reload == null ? "null" : reload.getClass().getName();
+	}
+
+	private static String stageTranslationKey(ResourceReload reload) {
+		if (reload.isComplete()) {
+			return "process-details.reload.stage.done";
+		}
+		if (reload instanceof SimpleReloadInstanceAccessor accessor && accessor.processdetails$getPrepareStageFuture().isDone()) {
+			return "process-details.reload.stage.applying";
+		}
+		return "process-details.reload.stage.preparing";
+	}
+
+	private static Text buildTaskLine(ResourceReload reload) {
+		if (!(reload instanceof SimpleReloadInstanceAccessor accessor)) {
+			return null;
+		}
+
+		MutableText taskLine = Text.translatable(
+				"process-details.reload.tasks",
+				accessor.processdetails$getPreparedCount().get(),
+				accessor.processdetails$getToPrepareCount().get(),
+				accessor.processdetails$getAppliedCount().get(),
+				accessor.processdetails$getToApplyCount().get()
+		);
+
+		Text pending = buildPendingLine(accessor);
+		if (pending != null) {
+			taskLine = taskLine.append(" · ").append(pending);
+		}
+		return taskLine;
+	}
+
+	private static Text buildPendingLine(SimpleReloadInstanceAccessor accessor) {
+		List<Text> names = new ArrayList<>();
+		int extra = 0;
+		for (ResourceReloader reloader : accessor.processdetails$getWaitingReloaders()) {
+			if (names.size() < MAX_PENDING_NAMES) {
+				names.add(PrivateReloaderNames.shorten(Text.literal(reloader.getName())));
+			} else {
+				extra++;
+			}
+		}
+		if (names.isEmpty()) {
+			return null;
+		}
+
+		MutableText joined = Text.empty();
+		for (int i = 0; i < names.size(); i++) {
+			if (i > 0) {
+				joined.append(", ");
+			}
+			joined.append(names.get(i));
+		}
+		if (extra > 0) {
+			joined.append(" +" + extra);
+		}
+		return Text.translatable("process-details.reload.waiting", joined);
+	}
+}

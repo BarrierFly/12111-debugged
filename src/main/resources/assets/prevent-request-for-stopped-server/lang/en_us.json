@@ -1,0 +1,4 @@
+{
+	"prevent-request-for-stopped-server.toast.title": "Server request blocked",
+	"prevent-request-for-stopped-server.toast.description": "Thread \"%s\" tried to call %s while the integrated server was stopping or after it had stopped. The request was cancelled; details were written to the log."
+}
