@@ -10,7 +10,7 @@ import people.fly.config.DebuggedConfig;
 import com.fireworkmonitor.FireworkUseMonitor;
 
 public class OneTwoOneOneOneDebugged implements ModInitializer {
-	public static final String MOD_ID = "12111-debugged";
+	public static final String MOD_ID = "debugging-12111";
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
@@ -22,7 +22,7 @@ public class OneTwoOneOneOneDebugged implements ModInitializer {
 		// Load (or create) the unified config early so every module sees the same instance.
 		// The optional config screen edits and saves this same file.
 		DebuggedConfig config = DebuggedConfig.get();
-		LOGGER.info("12111-debugged initialized: {}", config);
+		LOGGER.info("debugging-12111 initialized: {}", config);
 
 		// Firework use monitor (server-side spawn source detection + client-side observer)
 		new FireworkUseMonitor().onInitialize();

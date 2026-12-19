@@ -17,5 +17,5 @@
 	"entity-sync-debug.counts.dump.unavailable": "Dump aborted: the integrated server player or world is no longer available.",
 	"entity-sync-debug.counts.dump.failed": "Dump failed: an unexpected error occurred. See the game log for details.",
 	"entity-sync-debug.counts.dump.world_changed": "Dump verification skipped because the client world changed.",
-	"entity-sync-debug.disabled": "Entity Sync Debug is disabled in the 12111-debugged configuration."
+	"entity-sync-debug.disabled": "Entity Sync Debug is disabled in the debugging-12111 configuration."
 }

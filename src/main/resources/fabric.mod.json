@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "12111-debugged",
+	"id": "debugging-12111",
 	"version": "${version}",
-	"name": "1.21.11 debugged",
-	"description": "Unified client-side debugging toolkit for Minecraft 1.21.11: entity render crash guards and reload audits, entity sync checking, stopped-server request protection, shader fallback, GL error chat, process details (resource reload, world save and optional Xaero's World Map loading details), firework use monitoring (client observer only; server-side detection disabled as in firework-use-monitor 1.1.1), inventory slot click/pickup highlighting with mismatch warnings, optional Litematica easy-place-mode trigger notifications (hotkey / config GUI / config file / other mod) and optional ViaFabric auto-mode version mismatch diagnostics (disconnect screen, chat and log). All features share one JSON config (config/12111-debugged.json) with an optional Mod Menu / Cloth Config screen.",
+	"name": "debugging-12111",
+	"description": "Unified client-side debugging toolkit for Minecraft 1.21.11: entity render crash guards and reload audits, entity sync checking, stopped-server request protection, shader fallback, GL error chat, process details (resource reload, world save and optional Xaero's World Map loading details), firework use monitoring (client observer only; server-side detection disabled as in firework-use-monitor 1.1.1), inventory slot click/pickup highlighting with mismatch warnings, optional Litematica easy-place-mode trigger notifications (hotkey / config GUI / config file / other mod) and optional ViaFabric auto-mode version mismatch diagnostics (disconnect screen, chat and log). All features share one JSON config (config/debugging-12111.json) with an optional Mod Menu / Cloth Config screen.",
 	"authors": [
 		"people.fly",
 		"ZCode",
@@ -12,7 +12,7 @@
 	],
 	"contact": {},
 	"license": "CC0-1.0",
-	"icon": "assets/12111-debugged/icon.png",
+	"icon": "assets/debugging-12111/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"main": [

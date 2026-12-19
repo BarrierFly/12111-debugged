@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * queued here and flushed on the first client tick of the next world.</p>
  */
 public final class PendingChatQueue {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/chat");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/chat");
 	private static final int MAX_PENDING = 8;
 
 	private final String owner;

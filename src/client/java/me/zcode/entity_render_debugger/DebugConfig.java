@@ -6,7 +6,7 @@ import people.fly.config.DebuggedConfig;
  * Configuration facade of the entity render debugger.
  *
  * <p>The options are no longer stored in a separate {@code entity_render_debugger.json};
- * they are read live from the unified configuration ({@code config/12111-debugged.json},
+ * they are read live from the unified configuration ({@code config/debugging-12111.json},
  * section {@code entityRenderDebugger}), so changes made in the config screen take effect
  * immediately.
  */

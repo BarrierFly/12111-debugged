@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  * installed.</p>
  */
 public final class ViaFabricAutoDebug {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/viafabric");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/viafabric");
 	private static final PendingChatQueue PENDING_CHAT = new PendingChatQueue("viaFabricAutoDebug");
 
 	private static final String ADDRESS_PARSER_CLASS = "com.viaversion.fabric.common.AddressParser";
@@ -339,7 +339,7 @@ public final class ViaFabricAutoDebug {
 			}
 
 			if (config.logMessage) {
-				LOGGER.warn("[12111-debugged] ViaFabric auto-mode version mismatch during {} disconnect (reason: {}):\n{}",
+				LOGGER.warn("[debugging-12111] ViaFabric auto-mode version mismatch during {} disconnect (reason: {}):\n{}",
 						phase, reasonString, ViaFabricAutoDebugText.buildPlain(decision));
 			}
 			if (config.chatMessage) {

@@ -14,7 +14,7 @@ import peoplecanfly.entitysyncdebug.client.EntitySyncDebugClient;
 import peoplecanfly.preventrequestforstoppedserver.PreventRequestForStoppedServer;
 
 /**
- * Unified client entrypoint of {@code 12111-debugged}. It initializes every integrated debug
+ * Unified client entrypoint of {@code debugging-12111}. It initializes every integrated debug
  * feature; each feature checks its own {@code enabled} switch (and parameters) in the unified
  * configuration at runtime, so features can be toggled live from the config screen.
  */

@@ -25,7 +25,7 @@ import java.lang.reflect.Method;
  * compile-time or runtime dependency on them; the mixin is only applied when Litematica is loaded.</p>
  */
 public final class LitematicaEasyPlaceNotifier {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/litematicaeasyplace");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/litematicaeasyplace");
 	private static final PendingChatQueue PENDING_CHAT = new PendingChatQueue("litematicaEasyPlace");
 
 	private static final String EASY_PLACE_MODE_NAME = "easyPlaceMode";
@@ -130,11 +130,11 @@ public final class LitematicaEasyPlaceNotifier {
 
 	private static void reportEntered(Trigger trigger, DebuggedConfig.LitematicaEasyPlaceNotifyConfig config) {
 		if (config.logReason) {
-			LOGGER.info("[12111-debugged] Litematica easy place mode enabled (easyPlaceMode: false -> true); trigger: {}",
+			LOGGER.info("[debugging-12111] Litematica easy place mode enabled (easyPlaceMode: false -> true); trigger: {}",
 					trigger.english());
 		}
 		if (config.chatMessage) {
-			MutableText message = Text.translatable("12111-debugged.litematicaEasyPlace.message.entered", trigger.toText());
+			MutableText message = Text.translatable("debugging-12111.litematicaEasyPlace.message.entered", trigger.toText());
 			PENDING_CHAT.sendOrQueue(MinecraftClient.getInstance(), message);
 		}
 	}
@@ -301,12 +301,12 @@ public final class LitematicaEasyPlaceNotifier {
 		Text toText() {
 			return switch (this.kind) {
 				case HOTKEY -> this.detail != null && !this.detail.isEmpty()
-						? Text.translatable("12111-debugged.litematicaEasyPlace.source.hotkeyWithKey", this.detail)
-						: Text.translatable("12111-debugged.litematicaEasyPlace.source.hotkey");
-				case GUI -> Text.translatable("12111-debugged.litematicaEasyPlace.source.gui");
-				case CONFIG -> Text.translatable("12111-debugged.litematicaEasyPlace.source.config");
-				case OTHER -> Text.translatable("12111-debugged.litematicaEasyPlace.source.other", String.valueOf(this.detail));
-				case UNKNOWN -> Text.translatable("12111-debugged.litematicaEasyPlace.source.unknown");
+						? Text.translatable("debugging-12111.litematicaEasyPlace.source.hotkeyWithKey", this.detail)
+						: Text.translatable("debugging-12111.litematicaEasyPlace.source.hotkey");
+				case GUI -> Text.translatable("debugging-12111.litematicaEasyPlace.source.gui");
+				case CONFIG -> Text.translatable("debugging-12111.litematicaEasyPlace.source.config");
+				case OTHER -> Text.translatable("debugging-12111.litematicaEasyPlace.source.other", String.valueOf(this.detail));
+				case UNKNOWN -> Text.translatable("debugging-12111.litematicaEasyPlace.source.unknown");
 			};
 		}
 

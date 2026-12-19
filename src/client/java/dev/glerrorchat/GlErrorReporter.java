@@ -55,7 +55,7 @@ import people.fly.config.DebuggedConfig;
  * different error code from the same call site is still reported separately.
  *
  * <p>Ported from the Mojang-mapped 1.21.11 source to Yarn mappings and wired into the unified
- * configuration ({@code config/12111-debugged.json}, section {@code glErrorChat}).
+ * configuration ({@code config/debugging-12111.json}, section {@code glErrorChat}).
  */
 public final class GlErrorReporter {
 	private static final Logger LOGGER = LoggerFactory.getLogger(GlErrorChatClient.MOD_ID);

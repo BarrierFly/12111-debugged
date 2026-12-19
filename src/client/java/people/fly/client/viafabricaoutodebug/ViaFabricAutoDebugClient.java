@@ -16,7 +16,7 @@ import people.fly.config.DebuggedConfig;
  * disconnect and no player exists during login/config disconnects).</p>
  */
 public final class ViaFabricAutoDebugClient implements ClientModInitializer {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/viafabric");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/viafabric");
 
 	@Override
 	public void onInitializeClient() {

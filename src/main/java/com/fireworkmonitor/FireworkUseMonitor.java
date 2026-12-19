@@ -35,7 +35,7 @@ import people.fly.config.DebuggedConfig;
  *   <li>Reloading an existing rocket from save data is never a "use".</li>
  * </ul>
  *
- * <p>Configuration lives in the unified {@code config/12111-debugged.json} under
+ * <p>Configuration lives in the unified {@code config/debugging-12111.json} under
  * {@code fireworkUseMonitor}. The legacy system property {@code fireworkusemonitor.mode}
  * (or environment variable {@code FIREWORKUSEMONITOR_MODE}) is still honoured as an
  * override when set to a valid mode name.</p>

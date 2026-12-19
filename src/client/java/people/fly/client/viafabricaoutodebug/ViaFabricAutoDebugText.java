@@ -16,7 +16,7 @@ import java.net.InetSocketAddress;
  * client language.</p>
  */
 final class ViaFabricAutoDebugText {
-	private static final String PREFIX = "12111-debugged.viaFabricAutoDebug.";
+	private static final String PREFIX = "debugging-12111.viaFabricAutoDebug.";
 
 	private ViaFabricAutoDebugText() {
 	}
@@ -182,7 +182,7 @@ final class ViaFabricAutoDebugText {
 
 	static String buildPlain(AutoDecision decision) {
 		StringBuilder out = new StringBuilder();
-		out.append("[12111-debugged] ViaFabric auto-mode version mismatch diagnostic:");
+		out.append("[debugging-12111] ViaFabric auto-mode version mismatch diagnostic:");
 		appendLine(out, "- Auto mode requested: -2 (auto); source: "
 				+ (decision.requestedSource == RequestedSource.ADDRESS
 				? "server address override (AddressParser)"

@@ -29,240 +29,240 @@ final class ClothConfigScreenFactory {
 
 		ConfigBuilder builder = ConfigBuilder.create()
 				.setParentScreen(parent)
-				.setTitle(Text.translatable("12111-debugged.config.title"))
+				.setTitle(Text.translatable("debugging-12111.config.title"))
 				.setSavingRunnable(() -> DebuggedConfig.replace(working));
 
 		ConfigEntryBuilder entries = builder.entryBuilder();
 
-		ConfigCategory general = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.general"));
-		general.addEntry(entries.startTextDescription(Text.translatable("12111-debugged.config.description")).build());
+		ConfigCategory general = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.general"));
+		general.addEntry(entries.startTextDescription(Text.translatable("debugging-12111.config.description")).build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.enabled"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.enabled"),
 						working.entityRenderDebugger.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.enabled.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entitySyncDebug.enabled"),
+						Text.translatable("debugging-12111.config.entitySyncDebug.enabled"),
 						working.entitySyncDebug.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entitySyncDebug.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entitySyncDebug.enabled.tooltip"))
 				.setSaveConsumer(value -> working.entitySyncDebug.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.preventRequestForStoppedServer.enabled"),
+						Text.translatable("debugging-12111.config.preventRequestForStoppedServer.enabled"),
 						working.preventRequestForStoppedServer.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.preventRequestForStoppedServer.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.preventRequestForStoppedServer.enabled.tooltip"))
 				.setSaveConsumer(value -> working.preventRequestForStoppedServer.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.shaderFallback.enabled"),
+						Text.translatable("debugging-12111.config.shaderFallback.enabled"),
 						working.shaderFallback.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.shaderFallback.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.shaderFallback.enabled.tooltip"))
 				.setSaveConsumer(value -> working.shaderFallback.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.glErrorChat.enabled"),
+						Text.translatable("debugging-12111.config.glErrorChat.enabled"),
 						working.glErrorChat.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.glErrorChat.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.glErrorChat.enabled.tooltip"))
 				.setSaveConsumer(value -> working.glErrorChat.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.processDetails.enabled"),
+						Text.translatable("debugging-12111.config.processDetails.enabled"),
 						working.processDetails.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.processDetails.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.processDetails.enabled.tooltip"))
 				.setSaveConsumer(value -> working.processDetails.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.fireworkUseMonitor.enabled"),
+						Text.translatable("debugging-12111.config.fireworkUseMonitor.enabled"),
 						working.fireworkUseMonitor.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.fireworkUseMonitor.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.fireworkUseMonitor.enabled.tooltip"))
 				.setSaveConsumer(value -> working.fireworkUseMonitor.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.slotClickDebug.enabled"),
+						Text.translatable("debugging-12111.config.slotClickDebug.enabled"),
 						working.slotClickDebug.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.slotClickDebug.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.enabled.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.enabled"),
+						Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.enabled"),
 						working.litematicaEasyPlaceNotify.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.enabled.tooltip"))
 				.setSaveConsumer(value -> working.litematicaEasyPlaceNotify.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.viaFabricAutoDebug.enabled"),
+						Text.translatable("debugging-12111.config.viaFabricAutoDebug.enabled"),
 						working.viaFabricAutoDebug.enabled)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.viaFabricAutoDebug.enabled.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.enabled.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.enabled = value)
 				.build());
 
-		ConfigCategory erd = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.entityRenderDebugger"));
+		ConfigCategory erd = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.entityRenderDebugger"));
 		erd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.chatReports"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.chatReports"),
 						working.entityRenderDebugger.chatReports)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.chatReports.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.chatReports.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.chatReports = value)
 				.build());
 		erd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.logStackTraces"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.logStackTraces"),
 						working.entityRenderDebugger.logStackTraces)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.logStackTraces.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.logStackTraces.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.logStackTraces = value)
 				.build());
 		erd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.writeReports"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.writeReports"),
 						working.entityRenderDebugger.writeReports)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.writeReports.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.writeReports.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.writeReports = value)
 				.build());
 		erd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.atlasStitchFallback"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.atlasStitchFallback"),
 						working.entityRenderDebugger.atlasStitchFallback)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.atlasStitchFallback.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.atlasStitchFallback.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.atlasStitchFallback = value)
 				.build());
 		erd.addEntry(entries.startLongField(
-						Text.translatable("12111-debugged.config.entityRenderDebugger.chatCooldownMs"),
+						Text.translatable("debugging-12111.config.entityRenderDebugger.chatCooldownMs"),
 						working.entityRenderDebugger.chatCooldownMs)
 				.setDefaultValue(5000L)
 				.setMin(0L)
-				.setTooltip(Text.translatable("12111-debugged.config.entityRenderDebugger.chatCooldownMs.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.entityRenderDebugger.chatCooldownMs.tooltip"))
 				.setSaveConsumer(value -> working.entityRenderDebugger.chatCooldownMs = value)
 				.build());
 
-		ConfigCategory pd = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.processDetails"));
+		ConfigCategory pd = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.processDetails"));
 		pd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.processDetails.reloadDetails"),
+						Text.translatable("debugging-12111.config.processDetails.reloadDetails"),
 						working.processDetails.reloadDetails)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.processDetails.reloadDetails.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.processDetails.reloadDetails.tooltip"))
 				.setSaveConsumer(value -> working.processDetails.reloadDetails = value)
 				.build());
 		pd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.processDetails.worldSaveDetails"),
+						Text.translatable("debugging-12111.config.processDetails.worldSaveDetails"),
 						working.processDetails.worldSaveDetails)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.processDetails.worldSaveDetails.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.processDetails.worldSaveDetails.tooltip"))
 				.setSaveConsumer(value -> working.processDetails.worldSaveDetails = value)
 				.build());
 		pd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.processDetails.xaeroDetails"),
+						Text.translatable("debugging-12111.config.processDetails.xaeroDetails"),
 						working.processDetails.xaeroDetails)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.processDetails.xaeroDetails.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.processDetails.xaeroDetails.tooltip"))
 				.setSaveConsumer(value -> working.processDetails.xaeroDetails = value)
 				.build());
 
-		ConfigCategory fwm = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.fireworkUseMonitor"));
+		ConfigCategory fwm = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.fireworkUseMonitor"));
 		fwm.addEntry(entries.startEnumSelector(
-						Text.translatable("12111-debugged.config.fireworkUseMonitor.mode"),
+						Text.translatable("debugging-12111.config.fireworkUseMonitor.mode"),
 						FireworkUseMonitor.Mode.class,
 						FireworkUseMonitor.parseMode(working.fireworkUseMonitor.mode))
 				.setDefaultValue(FireworkUseMonitor.Mode.QUIET)
 				.setEnumNameProvider(mode -> Text.translatable(
-						"12111-debugged.config.fireworkUseMonitor.mode." + mode.name().toLowerCase(Locale.ROOT)))
-				.setTooltip(Text.translatable("12111-debugged.config.fireworkUseMonitor.mode.tooltip"))
+						"debugging-12111.config.fireworkUseMonitor.mode." + mode.name().toLowerCase(Locale.ROOT)))
+				.setTooltip(Text.translatable("debugging-12111.config.fireworkUseMonitor.mode.tooltip"))
 				.setSaveConsumer(value -> working.fireworkUseMonitor.mode = value.name())
 				.build());
 
-		ConfigCategory scd = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.slotClickDebug"));
+		ConfigCategory scd = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.slotClickDebug"));
 		scd.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.slotClickDebug.warnOnMismatch"),
+						Text.translatable("debugging-12111.config.slotClickDebug.warnOnMismatch"),
 						working.slotClickDebug.warnOnMismatch)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.slotClickDebug.warnOnMismatch.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.warnOnMismatch.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.warnOnMismatch = value)
 				.build());
 		scd.addEntry(entries.startLongField(
-						Text.translatable("12111-debugged.config.slotClickDebug.highlightDurationMs"),
+						Text.translatable("debugging-12111.config.slotClickDebug.highlightDurationMs"),
 						working.slotClickDebug.highlightDurationMs)
 				.setDefaultValue(DebuggedConfig.SlotClickDebugConfig.DEFAULT_HIGHLIGHT_DURATION_MS)
 				.setMin(0L)
 				.setMax(DebuggedConfig.SlotClickDebugConfig.MAX_HIGHLIGHT_DURATION_MS)
-				.setTooltip(Text.translatable("12111-debugged.config.slotClickDebug.highlightDurationMs.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.highlightDurationMs.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.highlightDurationMs = value)
 				.build());
 		scd.addEntry(entries.startStrField(
-						Text.translatable("12111-debugged.config.slotClickDebug.yellowColor"),
+						Text.translatable("debugging-12111.config.slotClickDebug.yellowColor"),
 						working.slotClickDebug.yellowColor)
 				.setDefaultValue(DebuggedConfig.SlotClickDebugConfig.DEFAULT_YELLOW_COLOR)
 				.setErrorSupplier(value -> DebuggedConfig.SlotClickDebugConfig.isValidColor(value)
 						? Optional.empty()
-						: Optional.of(Text.translatable("12111-debugged.config.slotClickDebug.colorInvalid")))
-				.setTooltip(Text.translatable("12111-debugged.config.slotClickDebug.yellowColor.tooltip"))
+						: Optional.of(Text.translatable("debugging-12111.config.slotClickDebug.colorInvalid")))
+				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.yellowColor.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.yellowColor = value)
 				.build());
 		scd.addEntry(entries.startStrField(
-						Text.translatable("12111-debugged.config.slotClickDebug.greenColor"),
+						Text.translatable("debugging-12111.config.slotClickDebug.greenColor"),
 						working.slotClickDebug.greenColor)
 				.setDefaultValue(DebuggedConfig.SlotClickDebugConfig.DEFAULT_GREEN_COLOR)
 				.setErrorSupplier(value -> DebuggedConfig.SlotClickDebugConfig.isValidColor(value)
 						? Optional.empty()
-						: Optional.of(Text.translatable("12111-debugged.config.slotClickDebug.colorInvalid")))
-				.setTooltip(Text.translatable("12111-debugged.config.slotClickDebug.greenColor.tooltip"))
+						: Optional.of(Text.translatable("debugging-12111.config.slotClickDebug.colorInvalid")))
+				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.greenColor.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.greenColor = value)
 				.build());
 
-		ConfigCategory lep = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.litematicaEasyPlaceNotify"));
+		ConfigCategory lep = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.litematicaEasyPlaceNotify"));
 		lep.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.chatMessage"),
+						Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.chatMessage"),
 						working.litematicaEasyPlaceNotify.chatMessage)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.chatMessage.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.chatMessage.tooltip"))
 				.setSaveConsumer(value -> working.litematicaEasyPlaceNotify.chatMessage = value)
 				.build());
 		lep.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.logReason"),
+						Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.logReason"),
 						working.litematicaEasyPlaceNotify.logReason)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.litematicaEasyPlaceNotify.logReason.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.logReason.tooltip"))
 				.setSaveConsumer(value -> working.litematicaEasyPlaceNotify.logReason = value)
 				.build());
 
-		ConfigCategory vfa = builder.getOrCreateCategory(Text.translatable("12111-debugged.config.category.viaFabricAutoDebug"));
+		ConfigCategory vfa = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.viaFabricAutoDebug"));
 		vfa.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.viaFabricAutoDebug.appendToDisconnectScreen"),
+						Text.translatable("debugging-12111.config.viaFabricAutoDebug.appendToDisconnectScreen"),
 						working.viaFabricAutoDebug.appendToDisconnectScreen)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.viaFabricAutoDebug.appendToDisconnectScreen.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.appendToDisconnectScreen.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.appendToDisconnectScreen = value)
 				.build());
 		vfa.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.viaFabricAutoDebug.chatMessage"),
+						Text.translatable("debugging-12111.config.viaFabricAutoDebug.chatMessage"),
 						working.viaFabricAutoDebug.chatMessage)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.viaFabricAutoDebug.chatMessage.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.chatMessage.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.chatMessage = value)
 				.build());
 		vfa.addEntry(entries.startBooleanToggle(
-						Text.translatable("12111-debugged.config.viaFabricAutoDebug.logMessage"),
+						Text.translatable("debugging-12111.config.viaFabricAutoDebug.logMessage"),
 						working.viaFabricAutoDebug.logMessage)
 				.setDefaultValue(true)
-				.setTooltip(Text.translatable("12111-debugged.config.viaFabricAutoDebug.logMessage.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.logMessage.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.logMessage = value)
 				.build());
 		vfa.addEntry(entries.startLongField(
-						Text.translatable("12111-debugged.config.viaFabricAutoDebug.decisionTtlSeconds"),
+						Text.translatable("debugging-12111.config.viaFabricAutoDebug.decisionTtlSeconds"),
 						working.viaFabricAutoDebug.decisionTtlSeconds)
 				.setDefaultValue(DebuggedConfig.ViaFabricAutoDebugConfig.DEFAULT_DECISION_TTL_SECONDS)
 				.setMin(DebuggedConfig.ViaFabricAutoDebugConfig.MIN_DECISION_TTL_SECONDS)
 				.setMax(DebuggedConfig.ViaFabricAutoDebugConfig.MAX_DECISION_TTL_SECONDS)
-				.setTooltip(Text.translatable("12111-debugged.config.viaFabricAutoDebug.decisionTtlSeconds.tooltip"))
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.decisionTtlSeconds.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.decisionTtlSeconds = value)
 				.build());
 

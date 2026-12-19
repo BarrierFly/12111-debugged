@@ -23,7 +23,7 @@ import people.fly.OneTwoOneOneOneDebugged;
  *
  * <p>This module is initialized by the unified client entrypoint
  * ({@code people.fly.client.OneTwoOneOneOneDebuggedClient}). Its options live in the unified
- * configuration ({@code config/12111-debugged.json}, section {@code entityRenderDebugger}).
+ * configuration ({@code config/debugging-12111.json}, section {@code entityRenderDebugger}).
  */
 public final class EntityRenderDebugger {
 	/** Feature id; kept for the translation keys and the report directory ({@code entity_render_debugger/reports}). */

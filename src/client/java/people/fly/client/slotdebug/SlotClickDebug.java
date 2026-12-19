@@ -50,7 +50,7 @@ import people.fly.config.DebuggedConfig;
  * </ul>
  */
 public final class SlotClickDebug {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/slotclick");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/slotclick");
 	private static final int MAX_HIGHLIGHTS = 256;
 
 	/** Screen currently executing mouseClicked/mouseDragged/mouseReleased (thread local). */
@@ -553,11 +553,11 @@ public final class SlotClickDebug {
 
 		MinecraftClient client = MinecraftClient.getInstance();
 		if (client != null && client.inGameHud != null) {
-			Text clickedText = Text.translatable("12111-debugged.slotClickDebug.slotDescription",
+			Text clickedText = Text.translatable("debugging-12111.slotClickDebug.slotDescription",
 					current.clickedSlotIndex, current.clickedScreenX, current.clickedScreenY);
-			Text operatedText = Text.translatable("12111-debugged.slotClickDebug.slotDescription",
+			Text operatedText = Text.translatable("debugging-12111.slotClickDebug.slotDescription",
 					operationIndex, operatedScreenX, operatedScreenY);
-			Text message = Text.translatable("12111-debugged.slotClickDebug.mismatch",
+			Text message = Text.translatable("debugging-12111.slotClickDebug.mismatch",
 					clickedText, operatedText, intervalText).formatted(Formatting.GOLD);
 			client.inGameHud.getChatHud().addMessage(message);
 		}

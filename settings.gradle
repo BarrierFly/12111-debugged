@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = '12111-debugged'
+rootProject.name = 'debugging-12111'

@@ -11,7 +11,7 @@ import people.fly.config.DebuggedConfig;
  * (screen switches / world changes) and logs the active configuration.
  */
 public final class SlotClickDebugClient implements ClientModInitializer {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/slotclick");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/slotclick");
 
 	@Override
 	public void onInitializeClient() {

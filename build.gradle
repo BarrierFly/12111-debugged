@@ -26,7 +26,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"12111-debugged" {
+		"debugging-12111" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

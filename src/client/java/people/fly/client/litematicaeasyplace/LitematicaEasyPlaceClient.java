@@ -16,7 +16,7 @@ import people.fly.config.DebuggedConfig;
  * file is loaded during startup, before a player exists).</p>
  */
 public final class LitematicaEasyPlaceClient implements ClientModInitializer {
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/litematicaeasyplace");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/litematicaeasyplace");
 
 	@Override
 	public void onInitializeClient() {

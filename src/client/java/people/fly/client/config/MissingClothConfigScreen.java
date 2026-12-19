@@ -14,7 +14,7 @@ final class MissingClothConfigScreen extends Screen {
 	private final Screen parent;
 
 	MissingClothConfigScreen(Screen parent) {
-		super(Text.translatable("12111-debugged.config.cloth_missing.title"));
+		super(Text.translatable("debugging-12111.config.cloth_missing.title"));
 		this.parent = parent;
 	}
 
@@ -29,7 +29,7 @@ final class MissingClothConfigScreen extends Screen {
 	public void render(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
 		super.render(context, mouseX, mouseY, deltaTicks);
 		context.drawCenteredTextWithShadow(this.textRenderer,
-				Text.translatable("12111-debugged.config.cloth_missing.message"),
+				Text.translatable("debugging-12111.config.cloth_missing.message"),
 				this.width / 2, this.height / 2 - 20, 0xFFFFFF);
 	}
 

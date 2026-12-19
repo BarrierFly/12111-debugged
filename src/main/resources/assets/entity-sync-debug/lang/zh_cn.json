@@ -17,5 +17,5 @@
 	"entity-sync-debug.counts.dump.unavailable": "Dump 中止：集成服务器玩家或世界已不可用。",
 	"entity-sync-debug.counts.dump.failed": "Dump 失败：发生未预期错误，详细信息见游戏日志。",
 	"entity-sync-debug.counts.dump.world_changed": "客户端世界已切换，跳过 dump 验证。",
-	"entity-sync-debug.disabled": "实体同步调试已在 12111-debugged 配置中禁用。"
+	"entity-sync-debug.disabled": "实体同步调试已在 debugging-12111 配置中禁用。"
 }

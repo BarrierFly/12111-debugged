@@ -17,9 +17,9 @@ import java.nio.file.StandardCopyOption;
 import java.util.Locale;
 
 /**
- * Unified configuration of the {@code 12111-debugged} mod.
+ * Unified configuration of the {@code debugging-12111} mod.
  *
- * <p>The whole configuration lives in {@code config/12111-debugged.json}. Every integrated
+ * <p>The whole configuration lives in {@code config/debugging-12111.json}. Every integrated
  * feature owns one section object (with an {@code enabled} switch and its own parameters).
  * Adding a new feature or option only requires adding a public field with a default value
  * to the matching section (or a new section field to {@link DebuggedConfig}); Gson fills in
@@ -33,9 +33,9 @@ import java.util.Locale;
  * are clamped).
  */
 public final class DebuggedConfig {
-	public static final String FILE_NAME = "12111-debugged.json";
+	public static final String FILE_NAME = "debugging-12111.json";
 
-	private static final Logger LOGGER = LoggerFactory.getLogger("12111-debugged/config");
+	private static final Logger LOGGER = LoggerFactory.getLogger("debugging-12111/config");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
 	private static volatile @Nullable DebuggedConfig instance;

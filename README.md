@@ -1,6 +1,6 @@
-# 1.21.11 debugged
+# debugging-12111
 
-Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整合 mod（mod id `12111-debugged`）。
+Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整合 mod（mod id `debugging-12111`）。
 目前已整合以下 7 个已有调试 mod 的功能，并新增物品栏槽位点击/取放高亮与不一致警告，以及两个针对第三方 mod 的可选诊断功能（Litematica 轻松放置切换原因提示、ViaFabric auto 模式版本不符诊断），统一到一份 JSON 配置（可选 Mod Menu / Cloth Config 图形界面）：
 
 | 功能 | 原项目 | 包名（保持原样） | 开关字段 |
@@ -41,8 +41,8 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 
 ## 统一配置
 
-配置文件路径：`<游戏目录>/config/12111-debugged.json`（通过 `FabricLoader.getInstance().getConfigDir()` 解析）。
-首次启动会自动创建默认配置；加载时容错处理（无效 JSON 会备份为 `12111-debugged.json.corrupt` 并写入默认值，`null` 段会重建，负的冷却时间会被钳制为 0），保存时先写 `.tmp` 再原子替换。
+配置文件路径：`<游戏目录>/config/debugging-12111.json`（通过 `FabricLoader.getInstance().getConfigDir()` 解析）。
+首次启动会自动创建默认配置；加载时容错处理（无效 JSON 会备份为 `debugging-12111.json.corrupt` 并写入默认值，`null` 段会重建，负的冷却时间会被钳制为 0），保存时先写 `.tmp` 再原子替换。
 
 默认配置结构：
 
@@ -111,21 +111,21 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - `slotClickDebug` 为新增功能段：`enabled` 总开关；`yellowColor` / `greenColor` 为 `#AARRGGBB` 字符串（也接受 `#RRGGBB`、`0xAARRGGBB`、`0xRRGGBB` 和裸 6/8 位十六进制，非法值在 `normalize()` 时恢复为默认 `#FFFFFF00` / `#FF00FF00`）；`highlightDurationMs` 默认 `100`，加载时钳制到 `0..60000`；`warnOnMismatch` 默认 `true`。关闭 `enabled` 后不追踪、不绘制高亮、不警告。
 - `litematicaEasyPlaceNotify` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`chatMessage` 默认 `true`（聊天栏提示）；`logReason` 默认 `true`（写入日志）。关闭 `enabled` 后完全不检测、不提示、不写日志。
 - `viaFabricAutoDebug` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`appendToDisconnectScreen` 默认 `true`（追加到断开界面原因文本）；`chatMessage` 默认 `true`（聊天栏提示，断开时入队、下次进入世界后补发）；`logMessage` 默认 `true`（WARN 日志）；`decisionTtlSeconds` 默认 `120`，加载时钳制到 `5..3600`。关闭 `enabled` 后不采集决策、不输出诊断。
-- 修改 `12111-debugged.json` 后可在下次启动时生效；通过配置界面保存会立即更新内存中的配置并写入文件。
+- 修改 `debugging-12111.json` 后可在下次启动时生效；通过配置界面保存会立即更新内存中的配置并写入文件。
 
 ### 可选图形配置界面（Mod Menu + Cloth Config）
 
 - 依赖声明为可选（`modCompileOnly`，不打包进 jar；`fabric.mod.json` 中只放在 `suggests`，不放在 `depends`）：
   - `me.shedaniel.cloth:cloth-config-fabric:21.11.152`
   - `com.terraformersmc:modmenu:17.0.1`
-- 同时安装 Mod Menu 和 Cloth Config 时，可在 Mod Menu 中打开 `12111-debugged` 的配置界面，修改所有开关与参数并保存到 `config/12111-debugged.json`。
+- 同时安装 Mod Menu 和 Cloth Config 时，可在 Mod Menu 中打开 `debugging-12111` 的配置界面，修改所有开关与参数并保存到 `config/debugging-12111.json`。
 - 未安装 Cloth Config 时，Mod Menu 入口会显示一个说明界面而不是崩溃；未安装 Mod Menu 时不影响 mod 本身运行，直接编辑 JSON 即可。
 
 ### 为后续功能扩展配置
 
 1. 在 `people.fly.config.DebuggedConfig` 中增加一个 public 字段（新功能段，继承 `FeatureConfig` 即可自带 `enabled`，或在段内添加带默认值的 public 参数）。
 2. 在 `normalize()` 中补上 `null` 段的修复（如需要）。
-3. 在 `people.fly.client.config.ClothConfigScreenFactory` 中按现有模式添加开关/输入项及对应的 lang key（`assets/12111-debugged/lang/en_us.json`、`zh_cn.json`）。
+3. 在 `people.fly.client.config.ClothConfigScreenFactory` 中按现有模式添加开关/输入项及对应的 lang key（`assets/debugging-12111/lang/en_us.json`、`zh_cn.json`）。
 4. Gson 会为旧配置文件中缺失的字段自动填入默认值，未知字段会被忽略，无需迁移脚本。
 
 ## 各功能摘要
@@ -193,7 +193,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   2. `热键切换`：栈中出现 `fi.dy.masa.malilib.hotkeys.*`（`KeyCallbackToggleBooleanConfigWithMessage` / `KeyCallbackToggleBoolean` 等）、`fi.dy.masa.malilib.event.InputEventHandler` 或 `fi.dy.masa.litematica.event.KeyCallbacks`；并通过反射读取 `fi.dy.masa.litematica.config.Hotkeys.EASY_PLACE_TOGGLE` 的 `getKeybind().getKeysDisplayString()` 显示当前按键（未绑定/读取失败时显示 `hotkey (easyPlaceToggle)`）。
   3. `配置界面`：栈中出现 `fi.dy.masa.litematica.gui.*`、`fi.dy.masa.malilib.gui.*`、`fi.dy.masa.malilib.config.gui.*`，或类名包含 `BooleanEntry` / `ConfigTypeWrapper`（malilib 的 `ConfigButtonBoolean`、`WidgetConfigOption*`、`GuiConfigsBase`、Litematica `GuiConfigs` 等）。
   4. `其他模组调用 X`：取第一个不属于 JDK、原版 Minecraft、Fabric API、Mixin、malilib/Litematica、本 mod 的栈帧，显示 `类名.方法名`（lambda 类名去掉 `$$Lambda...` 后缀）；若全部属于上述范围则显示“未知来源”。
-- 输出：进入轻松放置模式时向客户端聊天栏发送本地化消息（`[12111-debugged] Litematica 已进入轻松放置模式，原因：...` / 英文对应文本）并写 INFO 日志（英文描述，含来源与按键）。若切换时没有玩家/不在世界中（例如启动时加载配置），消息进入有界待发队列（`PendingChatQueue`），在客户端 `END_CLIENT_TICK` 检测到玩家已进入世界后补发。非客户端线程触发时同样排队到客户端线程发送。
+- 输出：进入轻松放置模式时向客户端聊天栏发送本地化消息（`[debugging-12111] Litematica 已进入轻松放置模式，原因：...` / 英文对应文本）并写 INFO 日志（英文描述，含来源与按键）。若切换时没有玩家/不在世界中（例如启动时加载配置），消息进入有界待发队列（`PendingChatQueue`），在客户端 `END_CLIENT_TICK` 检测到玩家已进入世界后补发。非客户端线程触发时同样排队到客户端线程发送。
 - 门控：`LitematicaEasyPlaceMixinPlugin` 仅在 `FabricLoader.isModLoaded("litematica") && isModLoaded("malilib")` 时应用 mixin；目标类与字段全部通过字符串/反射访问，不需要编译期依赖 Litematica/malilib。第三方目标的注入使用 `require = 0`：若未来 malilib 版本改动导致方法描述符不匹配，Mixin 只记录警告并跳过该注入，不会使游戏崩溃。关闭 `litematicaEasyPlaceNotify.enabled` 后不检测、不提示、不写日志。
 
 ### 10. ViaFabric auto 模式版本不符诊断（`people.fly.client.viafabricaoutodebug`，可选第三方集成，新增）
@@ -217,7 +217,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 
 需要 JDK 21+（当前环境使用 JDK 25）以及可用的 Gradle 9.9.4（模板 `loom_version=1.20-SNAPSHOT` 要求 Gradle ≥ 9.9.0）。
 
-`process-details` 的可选 Xaero 集成需要两个编译期 jar（All Rights Reserved，已加入 `.gitignore` 的 `libs/`，不入库、不打包进 jar）。请先从 Xaero's World Map 1.40.16 的 mod jar 中准备，并放置到 `12111-debugged/libs/`（本仓库工作区可直接从 `process-details/libs/` 复制）：
+`process-details` 的可选 Xaero 集成需要两个编译期 jar（All Rights Reserved，已加入 `.gitignore` 的 `libs/`，不入库、不打包进 jar）。请先从 Xaero's World Map 1.40.16 的 mod jar 中准备，并放置到 `debugging-12111/libs/`（本仓库工作区可直接从 `process-details/libs/` 复制）：
 
 ```
 libs/xaeroworldmap-fabric-1.21.11-1.40.16.jar
@@ -230,9 +230,9 @@ libs/xaerolib-fabric-1.21.11-1.1.15.jar   (从 worldmap jar 的 META-INF/jars/ �
 ./gradlew --no-daemon --console=plain build
 ```
 
-产物：`build/libs/12111-debugged-1.0.0.jar`（正式 jar）以及 `12111-debugged-1.0.0-sources.jar`。
+产物：`build/libs/debugging-12111-1.0.0.jar`（正式 jar）以及 `debugging-12111-1.0.0-sources.jar`。
 
-`src/viaStubs/java` 中的两个 ViaVersion 占位类型只参与编译（`viaStubs` sourceSet 输出仅通过 `compileOnly` / `clientCompileOnly` 进入编译类路径），不会出现在正式 jar 中，可用 `jar tf build/libs/12111-debugged-1.0.0.jar | grep viaversion` 确认无输出。
+`src/viaStubs/java` 中的两个 ViaVersion 占位类型只参与编译（`viaStubs` sourceSet 输出仅通过 `compileOnly` / `clientCompileOnly` 进入编译类路径），不会出现在正式 jar 中，可用 `jar tf build/libs/debugging-12111-1.0.0.jar | grep viaversion` 确认无输出。
 
 ## 许可证与来源
 
