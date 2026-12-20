@@ -106,6 +106,13 @@ final class ClothConfigScreenFactory {
 				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.enabled.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.enabled = value)
 				.build());
+		general.addEntry(entries.startBooleanToggle(
+						Text.translatable("debugging-12111.config.viaFabricAutoWait.enabled"),
+						working.viaFabricAutoWait.enabled)
+				.setDefaultValue(true)
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoWait.enabled.tooltip"))
+				.setSaveConsumer(value -> working.viaFabricAutoWait.enabled = value)
+				.build());
 
 		ConfigCategory erd = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.entityRenderDebugger"));
 		erd.addEntry(entries.startBooleanToggle(
@@ -264,6 +271,17 @@ final class ClothConfigScreenFactory {
 				.setMax(DebuggedConfig.ViaFabricAutoDebugConfig.MAX_DECISION_TTL_SECONDS)
 				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoDebug.decisionTtlSeconds.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoDebug.decisionTtlSeconds = value)
+				.build());
+
+		ConfigCategory vaw = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.viaFabricAutoWait"));
+		vaw.addEntry(entries.startLongField(
+						Text.translatable("debugging-12111.config.viaFabricAutoWait.timeoutSeconds"),
+						working.viaFabricAutoWait.timeoutSeconds)
+				.setDefaultValue(DebuggedConfig.ViaFabricAutoWaitConfig.DEFAULT_TIMEOUT_SECONDS)
+				.setMin(DebuggedConfig.ViaFabricAutoWaitConfig.MIN_TIMEOUT_SECONDS)
+				.setMax(DebuggedConfig.ViaFabricAutoWaitConfig.MAX_TIMEOUT_SECONDS)
+				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoWait.timeoutSeconds.tooltip"))
+				.setSaveConsumer(value -> working.viaFabricAutoWait.timeoutSeconds = value)
 				.build());
 
 		return builder.build();

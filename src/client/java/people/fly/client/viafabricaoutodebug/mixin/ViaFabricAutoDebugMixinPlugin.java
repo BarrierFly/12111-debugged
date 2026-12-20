@@ -43,8 +43,8 @@ public class ViaFabricAutoDebugMixinPlugin implements IMixinConfigPlugin {
 			// provided by the "viafabric" mod and (for 1.21.11) by the "viafabric-mc12111" module.
 			return (this.viaFabricPresent || this.viaFabricMc12111Present) && this.viaVersionPresent;
 		}
-		// ClientLoginNetworkHandlerMixin / ClientCommonNetworkHandlerMixin: harmless without ViaFabric,
-		// but there is nothing to report then, so skip them unless ViaFabric + ViaVersion are present.
+		// ClientLoginNetworkHandlerMixin / ClientCommonNetworkHandlerMixin / ConnectScreenAccessor: only
+		// relevant with ViaFabric + ViaVersion, so skip them unless both are present.
 		return (this.viaFabricPresent || this.viaFabricMc12111Present) && this.viaVersionPresent;
 	}
 

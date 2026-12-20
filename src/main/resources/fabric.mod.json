@@ -3,7 +3,7 @@
 	"id": "debugging-12111",
 	"version": "${version}",
 	"name": "debugging-12111",
-	"description": "Unified client-side debugging toolkit for Minecraft 1.21.11: entity render crash guards and reload audits, entity sync checking, stopped-server request protection, shader fallback, GL error chat, process details (resource reload, world save and optional Xaero's World Map loading details), firework use monitoring (client observer only; server-side detection disabled as in firework-use-monitor 1.1.1), inventory slot click/pickup highlighting with mismatch warnings, optional Litematica easy-place-mode trigger notifications (hotkey / config GUI / config file / other mod) and optional ViaFabric auto-mode version mismatch diagnostics (disconnect screen, chat and log). All features share one JSON config (config/debugging-12111.json) with an optional Mod Menu / Cloth Config screen.",
+	"description": "Unified client-side debugging toolkit for Minecraft 1.21.11: entity render crash guards and reload audits, entity sync checking, stopped-server request protection, shader fallback, GL error chat, process details (resource reload, world save and optional Xaero's World Map loading details), firework use monitoring (client observer only; server-side detection disabled as in firework-use-monitor 1.1.1), inventory slot click/pickup highlighting with mismatch warnings, optional Litematica easy-place-mode trigger notifications (hotkey / config GUI / config file / other mod), optional ViaFabric auto-mode version mismatch diagnostics (disconnect screen, chat and log), and optional ViaFabric auto-mode detection waiting (shows a waiting notice on the connecting screen and waits for incomplete server version detection instead of using null). All features share one JSON config (config/debugging-12111.json) with an optional Mod Menu / Cloth Config screen.",
 	"authors": [
 		"people.fly",
 		"ZCode",
@@ -64,6 +64,10 @@
 		},
 		{
 			"config": "viafabric_auto_debug.client.mixins.json",
+			"environment": "client"
+		},
+		{
+			"config": "viafabric_auto_wait.client.mixins.json",
 			"environment": "client"
 		}
 	],

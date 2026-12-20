@@ -1,7 +1,7 @@
 # debugging-12111
 
 Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整合 mod（mod id `debugging-12111`）。
-目前已整合以下 7 个已有调试 mod 的功能，并新增物品栏槽位点击/取放高亮与不一致警告，以及两个针对第三方 mod 的可选诊断功能（Litematica 轻松放置切换原因提示、ViaFabric auto 模式版本不符诊断），统一到一份 JSON 配置（可选 Mod Menu / Cloth Config 图形界面）：
+目前已整合以下 7 个已有调试 mod 的功能，并新增物品栏槽位点击/取放高亮与不一致警告，以及三个针对第三方 mod 的可选功能（Litematica 轻松放置切换原因提示、ViaFabric auto 模式版本不符诊断、ViaFabric auto 模式检测未完成时等待检测），统一到一份 JSON 配置（可选 Mod Menu / Cloth Config 图形界面）：
 
 | 功能 | 原项目 | 包名（保持原样） | 开关字段 |
 | --- | --- | --- | --- |
@@ -15,14 +15,15 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 | 物品栏槽位点击/取放高亮与不一致警告（新增） | 本 mod 新增 | `people.fly.client.slotdebug` | `slotClickDebug.enabled`（`yellowColor` / `greenColor` / `highlightDurationMs` / `warnOnMismatch`） |
 | Litematica 进入轻松放置模式时提示切换来源（可选，第三方集成） | 本 mod 新增 | `people.fly.client.litematicaeasyplace` | `litematicaEasyPlaceNotify.enabled`（`chatMessage` / `logReason`） |
 | ViaFabric auto 模式版本不符时显示检测结果与决定依据（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricaoutodebug` | `viaFabricAutoDebug.enabled`（`appendToDisconnectScreen` / `chatMessage` / `logMessage` / `decisionTtlSeconds`） |
+| ViaFabric auto 模式检测未完成时在连接界面提示并等待检测完成（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricautowait` | `viaFabricAutoWait.enabled`（`timeoutSeconds`） |
 
-> 最后两个功能仅在安装对应第三方 mod（Litematica + MaLiLib / ViaFabric + ViaVersion）时才会应用相关 mixin；未安装时插件会跳过这些 mixin，不影响其余功能。配置框架按便于扩展的方式设计（见下文）。
+> 最后三个功能仅在安装对应第三方 mod（Litematica + MaLiLib / ViaFabric + ViaVersion）时才会应用相关 mixin；未安装时插件会跳过这些 mixin，不影响其余功能。配置框架按便于扩展的方式设计（见下文）。
 
 ## 入口与集成方式
 
 - `fabric.mod.json` 只登记统一的入口点：
   - `main`：`people.fly.OneTwoOneOneOneDebugged`（加载/创建统一配置、记录日志，并初始化 `FireworkUseMonitor`）
-  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 10 个功能模块）
+  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 11 个功能模块）
   - `modmenu`：`people.fly.client.config.ModMenuIntegration`（可选，仅安装了 Mod Menu 时由 Mod Menu 加载）
 - 各功能保留原有 package 与独立 mixin 配置，全部在 `fabric.mod.json` 的 `mixins` 数组中登记为 `client` 环境：
   - `entity_render_debugger.mixins.json`
@@ -35,6 +36,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   - `slot_click_debug.client.mixins.json`（`HandledScreenMixin` / `HandledScreenAccessor` / `CreativeInventoryScreenMixin` / `ClientPlayerInteractionManagerMixin`，全部位于 `client` 列表）
   - `litematica_easy_place.client.mixins.json`（mixin plugin `LitematicaEasyPlaceMixinPlugin` 仅在安装 `litematica` 且安装 `malilib` 时应用 `ConfigBooleanMixin`，目标为 `fi.dy.masa.malilib.config.options.ConfigBoolean`）
   - `viafabric_auto_debug.client.mixins.json`（mixin plugin `ViaFabricAutoDebugMixinPlugin`：`AbstractFabricVersionProviderMixin` / `ProtocolUtilsMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用，`ProtocolAutoDetectorMixin` 在 `viafabric-mc12111` 且 `viaversion` 已加载时应用，两个原版断开处理器 mixin `ClientLoginNetworkHandlerMixin` / `ClientCommonNetworkHandlerMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用）
+  - `viafabric_auto_wait.client.mixins.json`（复用 `ViaFabricAutoDebugMixinPlugin`，在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用原版 `ConnectScreenAccessor`，用于在连接界面读写 `ConnectScreen.status`）
 - 所有 mixin/事件处理器都会在运行时读取统一配置的 `enabled` 开关：关闭某功能后相关挂钩直接走原版逻辑（no-op），无需重启即可通过配置界面切换；`entity-sync-debug` 的命令在关闭时会提示功能已禁用。
 - `gl-error-chat` 与新增的 `process-details`、`firework-use-monitor` 的 Java 代码均由 Mojmap 翻译为 Yarn 映射（mixin 注解目标已改为 Yarn 名称，由 Loom 重映射为 intermediary）；`gl-error-chat` 的 4 个 Java 文件保留了 LGPL-3.0 文件头；`shader-fallback` 的 `zh_cn.json` 已为正常的 UTF-8 中文。
 - `process-details` 的可选 Xaero 集成通过 `modCompileOnly files("libs/xaeroworldmap-fabric-1.21.11-1.40.16.jar")` 与 `modCompileOnly files("libs/xaerolib-fabric-1.21.11-1.1.15.jar")` 编译；Xaero jar 为 All Rights Reserved，不入库、不打包进 jar，需自行放入 `libs/`（见“构建”）。
@@ -96,6 +98,10 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
     "chatMessage": true,
     "logMessage": true,
     "decisionTtlSeconds": 120
+  },
+  "viaFabricAutoWait": {
+    "enabled": true,
+    "timeoutSeconds": 60
   }
 }
 ```
@@ -111,6 +117,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - `slotClickDebug` 为新增功能段：`enabled` 总开关；`yellowColor` / `greenColor` 为 `#AARRGGBB` 字符串（也接受 `#RRGGBB`、`0xAARRGGBB`、`0xRRGGBB` 和裸 6/8 位十六进制，非法值在 `normalize()` 时恢复为默认 `#FFFFFF00` / `#FF00FF00`）；`highlightDurationMs` 默认 `100`，加载时钳制到 `0..60000`；`warnOnMismatch` 默认 `true`。关闭 `enabled` 后不追踪、不绘制高亮、不警告。
 - `litematicaEasyPlaceNotify` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`chatMessage` 默认 `true`（聊天栏提示）；`logReason` 默认 `true`（写入日志）。关闭 `enabled` 后完全不检测、不提示、不写日志。
 - `viaFabricAutoDebug` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`appendToDisconnectScreen` 默认 `true`（追加到断开界面原因文本）；`chatMessage` 默认 `true`（聊天栏提示，断开时入队、下次进入世界后补发）；`logMessage` 默认 `true`（WARN 日志）；`decisionTtlSeconds` 默认 `120`，加载时钳制到 `5..3600`。关闭 `enabled` 后不采集决策、不输出诊断。
+- `viaFabricAutoWait` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`timeoutSeconds` 默认 `60`，加载时钳制到 `1..300`。开启后在 ViaFabric auto 模式取服务端版本且检测尚未完成时，于连接界面显示等待提示并最多等待 `timeoutSeconds` 秒；关闭后恢复 ViaFabric 原逻辑（`getNow` 立即返回 `null`）。
 - 修改 `debugging-12111.json` 后可在下次启动时生效；通过配置界面保存会立即更新内存中的配置并写入文件。
 
 ### 可选图形配置界面（Mod Menu + Cloth Config）
@@ -212,6 +219,18 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   - 输出：`appendToDisconnectScreen` 时把诊断块用换行追加到 `DisconnectionInfo.reason()` 后（保留原 `report()` 与 `bugReportLink()`），在 `DisconnectedScreen` 的 `MultilineTextWidget` 中完整显示；`chatMessage` 时入队，在客户端 `END_CLIENT_TICK` 玩家回到世界后的第一个 tick 补发（`MinecraftClient.disconnect` 会清空聊天栏，登录/配置阶段断开时也没有玩家）；`logMessage` 时以 WARN 写入日志。
 - 门控：`ViaFabricAutoDebugMixinPlugin` 按 mod 存在性分别应用：`AbstractFabricVersionProviderMixin` / `ProtocolUtilsMixin` 需要 `(viafabric || viafabric-mc12111) && viaversion`；`ProtocolAutoDetectorMixin` 需要 `viafabric-mc12111 && viaversion`；两个原版断开处理器 mixin 需要 `(viafabric || viafabric-mc12111) && viaversion`。ViaFabric 1.21.11 的实际 mod id 为 `viafabric-mc12111`（其公共代码位于依赖 mod `viafabric` 中，两者任一存在即视为已安装 ViaFabric），因此共享钩子同时接受两个 id，未安装 ViaFabric 时所有相关 mixin 均跳过。第三方目标的注入使用 `require = 0`：若未来 ViaFabric 版本改动导致目标方法不匹配，只记录警告并跳过，不会使游戏崩溃。
 - 编译期占位类型：`src/viaStubs/java` 仅提供 `com.viaversion.viaversion.api.connection.UserConnection` 与 `com.viaversion.viaversion.api.protocol.version.ProtocolVersion` 两个空壳类型，用于让 mixin 处理器签名编译出与目标擦除签名一致的描述符（`viaStubs` sourceSet 通过 `compileOnly` / `clientCompileOnly` 加入编译类路径，不属于 main/client 源集，不会打包进 jar）。运行时对 ViaVersion/ViaFabric 类型全部使用反射，不链接具体方法实现。
+
+### 11. ViaFabric auto 模式检测未完成时等待检测（`people.fly.client.viafabricautowait`，可选第三方集成，新增）
+
+- 目标：ViaFabric 的 `AbstractFabricVersionProvider.getClosestServerProtocol(UserConnection)` 在 auto 模式（`serverVer == -2`）下调用 `detectVersion((InetSocketAddress) addr).getNow(null)`。检测 future 尚未完成时 `getNow(null)` 会立即返回 `null`，ViaFabric 随后把服务器版本当作未知 (-2) 并回退到客户端本机协议。
+- 行为：复用 `AbstractFabricVersionProviderMixin` 中针对该 `getNow` 调用点的 `@Redirect`，先交由 `ViaFabricAutoWait.resolve(future, null)`：
+  - future 已完成：直接按原逻辑返回 `getNow(null)` 的结果或异常，不显示等待提示。
+  - future 未完成且 `viaFabricAutoWait.enabled=true`：立即在连接/加载界面（`ConnectScreen`）状态文本显示等待提示（`debugging-12111.viaFabricAutoWait.loadingScreenMessage`，包含最长等待秒数），同时写入 INFO 日志；随后最多等待 `timeoutSeconds` 秒（默认 60，范围 1..300）直到检测 future 完成，并把检测到的 `ProtocolVersion` 返回给 ViaFabric 用于版本判定。
+  - future 以 `null` 完成、等待超时（`TimeoutException`）或被中断：返回原回退值 `null`（日志记录超时/中断警告），ViaFabric 继续原有回退逻辑；future 异常完成：抛出 `CompletionException`（与原 `getNow` 一致，由 ViaFabric 捕获并记录 `Couldn't auto detect`）。
+  - 等待结束（成功/超时/异常）后在客户端线程恢复 `ConnectScreen` 之前的 `status` 文本；仅当当前界面仍是同一 `ConnectScreen` 且状态仍是本功能设置的等待文本时才恢复，避免覆盖原版后续更新（如“正在加入世界…”）或已切换的界面。
+- 界面更新：`ConnectScreenAccessor`（`@Mixin(ConnectScreen.class)`，`@Accessor("status")` 读写私有 `status` 字段）注册在独立的 `viafabric_auto_wait.client.mixins.json` 中；从网络线程通过 `MinecraftClient.execute` 在客户端线程更新界面，不直接跨线程渲染。
+- 配置与界面：独立配置段 `viaFabricAutoWait`（`enabled` 默认 `true`，`timeoutSeconds` 默认 `60`，`normalize()` 钳制到 `1..300`）；Cloth Config 的“通用”分类新增总开关，新增“ViaFabric auto 模式等待检测”分类配置 `timeoutSeconds`；`zh_cn.json` / `en_us.json` 提供对应本地化文本。关闭 `enabled` 后直接走原 `getNow` 逻辑（不等待、不改加载界面文本），无需重启。
+- 兼容性：与现有 ViaFabric 诊断采集共用同一个 `getNow` 重定向，等待完成后的实际结果会照常被 `ViaFabricAutoDebug.onAutoDetectNow` 记录为决策时结果，版本不符断开诊断继续有效；未安装 ViaFabric + ViaVersion 时 `viafabric_auto_wait.client.mixins.json` 中的 `ConnectScreenAccessor` 与重定向均不应用，不影响其他功能。
 
 ## 构建
 

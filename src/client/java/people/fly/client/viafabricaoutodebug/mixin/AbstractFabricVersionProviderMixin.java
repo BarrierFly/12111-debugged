@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import people.fly.client.viafabricaoutodebug.ViaFabricAutoDebug;
+import people.fly.client.viafabricautowait.ViaFabricAutoWait;
 
 import java.net.SocketAddress;
 import java.util.concurrent.CompletableFuture;
@@ -22,7 +23,10 @@ import java.util.concurrent.CompletableFuture;
  *   <li>{@code checkAddressBlocked(SocketAddress)} RETURN to capture whether the address is listed in
  *       {@code client-side-force-disable};</li>
  *   <li>the {@code CompletableFuture.getNow(Object)} call site to capture the exact auto-detection
- *       result (or exception) the provider saw when deciding.</li>
+ *       result (or exception) the provider saw when deciding. The same redirect also delegates to
+ *       {@link ViaFabricAutoWait}: when the detection future is still pending, it shows a waiting
+ *       notice on the connecting screen and waits for the detection to complete instead of
+ *       immediately returning {@code null}.</li>
  * </ul>
  *
  * <p>Targeted by name; enabled only when ViaFabric and ViaVersion are installed.</p>
@@ -50,10 +54,9 @@ public abstract class AbstractFabricVersionProviderMixin {
 					value = "INVOKE",
 					target = "Ljava/util/concurrent/CompletableFuture;getNow(Ljava/lang/Object;)Ljava/lang/Object;"),
 			require = 0)
-	@SuppressWarnings("unchecked")
 	private Object debugged$captureAutoDetectNow(CompletableFuture<?> future, Object valueIfAbsent) {
 		try {
-			Object result = ((CompletableFuture<Object>) future).getNow(valueIfAbsent);
+			Object result = ViaFabricAutoWait.resolve(future, valueIfAbsent);
 			ViaFabricAutoDebug.onAutoDetectNow(future, result, null);
 			return result;
 		} catch (RuntimeException | Error e) {

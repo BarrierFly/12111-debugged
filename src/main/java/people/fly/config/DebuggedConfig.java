@@ -54,6 +54,7 @@ public final class DebuggedConfig {
 	public SlotClickDebugConfig slotClickDebug = new SlotClickDebugConfig();
 	public LitematicaEasyPlaceNotifyConfig litematicaEasyPlaceNotify = new LitematicaEasyPlaceNotifyConfig();
 	public ViaFabricAutoDebugConfig viaFabricAutoDebug = new ViaFabricAutoDebugConfig();
+	public ViaFabricAutoWaitConfig viaFabricAutoWait = new ViaFabricAutoWaitConfig();
 
 	// ------------------------------------------------------------------ access
 
@@ -186,12 +187,16 @@ public final class DebuggedConfig {
 		if (this.viaFabricAutoDebug == null) {
 			this.viaFabricAutoDebug = new ViaFabricAutoDebugConfig();
 		}
+		if (this.viaFabricAutoWait == null) {
+			this.viaFabricAutoWait = new ViaFabricAutoWaitConfig();
+		}
 		this.entityRenderDebugger.normalize();
 		this.processDetails.normalize();
 		this.fireworkUseMonitor.normalize();
 		this.slotClickDebug.normalize();
 		this.litematicaEasyPlaceNotify.normalize();
 		this.viaFabricAutoDebug.normalize();
+		this.viaFabricAutoWait.normalize();
 	}
 
 	@Override
@@ -205,7 +210,8 @@ public final class DebuggedConfig {
 				+ ", fireworkUseMonitor=" + fireworkUseMonitor
 				+ ", slotClickDebug=" + slotClickDebug
 				+ ", litematicaEasyPlaceNotify=" + litematicaEasyPlaceNotify
-				+ ", viaFabricAutoDebug=" + viaFabricAutoDebug + "}";
+				+ ", viaFabricAutoDebug=" + viaFabricAutoDebug
+				+ ", viaFabricAutoWait=" + viaFabricAutoWait + "}";
 	}
 
 	// ------------------------------------------------------------------ section types
@@ -483,6 +489,42 @@ public final class DebuggedConfig {
 			return "ViaFabricAutoDebugConfig{enabled=" + enabled + ", appendToDisconnectScreen="
 					+ appendToDisconnectScreen + ", chatMessage=" + chatMessage + ", logMessage=" + logMessage
 					+ ", decisionTtlSeconds=" + decisionTtlSeconds + "}";
+		}
+	}
+
+	/**
+	 * Options of the optional ViaFabric auto-mode detection wait feature: when ViaFabric asks for
+	 * the auto-detected server version before the detection future has completed, show a waiting
+	 * notice on the connecting screen and wait (up to {@code timeoutSeconds}) for the detection to
+	 * finish instead of immediately using {@code null}. After a timeout the original fallback
+	 * behaviour (treating the result as absent) is kept.
+	 */
+	public static final class ViaFabricAutoWaitConfig extends FeatureConfig {
+		public static final long DEFAULT_TIMEOUT_SECONDS = 60L;
+		public static final long MIN_TIMEOUT_SECONDS = 1L;
+		public static final long MAX_TIMEOUT_SECONDS = 300L;
+
+		public long timeoutSeconds = DEFAULT_TIMEOUT_SECONDS;
+
+		@Override
+		public ViaFabricAutoWaitConfig copy() {
+			ViaFabricAutoWaitConfig copy = new ViaFabricAutoWaitConfig();
+			copy.enabled = this.enabled;
+			copy.timeoutSeconds = this.timeoutSeconds;
+			return copy;
+		}
+
+		public void normalize() {
+			if (this.timeoutSeconds < MIN_TIMEOUT_SECONDS) {
+				this.timeoutSeconds = MIN_TIMEOUT_SECONDS;
+			} else if (this.timeoutSeconds > MAX_TIMEOUT_SECONDS) {
+				this.timeoutSeconds = MAX_TIMEOUT_SECONDS;
+			}
+		}
+
+		@Override
+		public String toString() {
+			return "ViaFabricAutoWaitConfig{enabled=" + enabled + ", timeoutSeconds=" + timeoutSeconds + "}";
 		}
 	}
 }

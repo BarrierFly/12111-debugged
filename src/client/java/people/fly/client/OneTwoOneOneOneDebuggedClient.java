@@ -9,6 +9,7 @@ import net.fabricmc.api.ClientModInitializer;
 import people.fly.client.litematicaeasyplace.LitematicaEasyPlaceClient;
 import people.fly.client.slotdebug.SlotClickDebugClient;
 import people.fly.client.viafabricaoutodebug.ViaFabricAutoDebugClient;
+import people.fly.client.viafabricautowait.ViaFabricAutoWaitClient;
 import people.fly.config.DebuggedConfig;
 import peoplecanfly.entitysyncdebug.client.EntitySyncDebugClient;
 import peoplecanfly.preventrequestforstoppedserver.PreventRequestForStoppedServer;
@@ -52,5 +53,8 @@ public class OneTwoOneOneOneDebuggedClient implements ClientModInitializer {
 
 		// Optional ViaFabric integration: report the auto-mode version decision on version mismatch disconnects
 		new ViaFabricAutoDebugClient().onInitializeClient();
+
+		// Optional ViaFabric integration: wait for auto-mode detection instead of using null when incomplete
+		new ViaFabricAutoWaitClient().onInitializeClient();
 	}
 }

@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "people.fly.client.viafabricautowait.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "people.fly.client.viafabricaoutodebug.mixin.ViaFabricAutoDebugMixinPlugin",
+	"client": [
+		"ConnectScreenAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

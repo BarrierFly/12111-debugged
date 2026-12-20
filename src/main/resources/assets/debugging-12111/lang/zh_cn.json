@@ -122,5 +122,11 @@
 	"debugging-12111.viaFabricAutoDebug.unknownSuffix": "（未知版本）",
 	"debugging-12111.viaFabricAutoDebug.yes": "是",
 	"debugging-12111.viaFabricAutoDebug.no": "否",
-	"debugging-12111.viaFabricAutoDebug.notObserved": "未捕获"
+	"debugging-12111.viaFabricAutoDebug.notObserved": "未捕获",
+	"debugging-12111.config.category.viaFabricAutoWait": "ViaFabric auto 模式等待检测",
+	"debugging-12111.config.viaFabricAutoWait.enabled": "等待 auto 模式检测完成",
+	"debugging-12111.config.viaFabricAutoWait.enabled.tooltip": "当 ViaFabric 处于客户端 auto 模式（client-side-version = -2）且连接服务器取服务端版本时检测尚未完成，在连接界面显示等待提示并等待检测完成后再取结果，而不是直接使用 null。仅在安装 ViaFabric 和 ViaVersion 时生效。",
+	"debugging-12111.config.viaFabricAutoWait.timeoutSeconds": "最长等待时间（秒）",
+	"debugging-12111.config.viaFabricAutoWait.timeoutSeconds.tooltip": "等待 auto 模式检测完成的最长时间（1-300 秒，默认 60）。超时后恢复原逻辑，按未检测到版本（null）继续。",
+	"debugging-12111.viaFabricAutoWait.loadingScreenMessage": "ViaFabric auto 模式正在等待服务端版本检测完成…（最多等待 %s 秒）"
 }

@@ -122,5 +122,11 @@
 	"debugging-12111.viaFabricAutoDebug.unknownSuffix": " [unknown]",
 	"debugging-12111.viaFabricAutoDebug.yes": "yes",
 	"debugging-12111.viaFabricAutoDebug.no": "no",
-	"debugging-12111.viaFabricAutoDebug.notObserved": "not observed"
+	"debugging-12111.viaFabricAutoDebug.notObserved": "not observed",
+	"debugging-12111.config.category.viaFabricAutoWait": "ViaFabric Auto Wait",
+	"debugging-12111.config.viaFabricAutoWait.enabled": "Wait for auto-mode detection",
+	"debugging-12111.config.viaFabricAutoWait.enabled.tooltip": "When ViaFabric is in client-side auto mode (client-side-version = -2) and the server version detection has not finished when connecting, show a waiting notice on the connecting screen and wait for the detection to complete instead of immediately using null. Only active when ViaFabric and ViaVersion are installed.",
+	"debugging-12111.config.viaFabricAutoWait.timeoutSeconds": "Maximum wait (seconds)",
+	"debugging-12111.config.viaFabricAutoWait.timeoutSeconds.tooltip": "How long to wait for auto-mode detection to complete (1-300 seconds, default 60). After a timeout the original logic continues with no detected version (null).",
+	"debugging-12111.viaFabricAutoWait.loadingScreenMessage": "ViaFabric auto mode is waiting for server version detection… (up to %s seconds)"
 }
