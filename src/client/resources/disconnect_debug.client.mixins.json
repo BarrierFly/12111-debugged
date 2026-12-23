@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "people.fly.client.disconnectdebug.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ClientConnectionSignalMixin",
+		"ClientConnectionAccessor",
+		"ClientConnectionTimingMixin",
+		"MinecraftClientTimingMixin",
+		"ClientCommonNetworkHandlerTimingMixin",
+		"ClientLoginNetworkHandlerDisconnectMixin",
+		"DisconnectedScreenMixin",
+		"ScreenAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

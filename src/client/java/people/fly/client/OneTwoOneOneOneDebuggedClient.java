@@ -6,6 +6,7 @@ import dev.opencode.shaderfallback.ShaderFallbackClient;
 import dev.processdetails.ProcessDetails;
 import me.zcode.entity_render_debugger.EntityRenderDebugger;
 import net.fabricmc.api.ClientModInitializer;
+import people.fly.client.disconnectdebug.DisconnectDebugClient;
 import people.fly.client.litematicaeasyplace.LitematicaEasyPlaceClient;
 import people.fly.client.slotdebug.SlotClickDebugClient;
 import people.fly.client.viafabricaoutodebug.ViaFabricAutoDebugClient;
@@ -56,5 +57,8 @@ public class OneTwoOneOneOneDebuggedClient implements ClientModInitializer {
 
 		// Optional ViaFabric integration: wait for auto-mode detection instead of using null when incomplete
 		new ViaFabricAutoWaitClient().onInitializeClient();
+
+		// Disconnect debug (disconnect signals and timing on the disconnect screen)
+		new DisconnectDebugClient().onInitializeClient();
 	}
 }

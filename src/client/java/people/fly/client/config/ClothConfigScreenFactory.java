@@ -113,6 +113,13 @@ final class ClothConfigScreenFactory {
 				.setTooltip(Text.translatable("debugging-12111.config.viaFabricAutoWait.enabled.tooltip"))
 				.setSaveConsumer(value -> working.viaFabricAutoWait.enabled = value)
 				.build());
+		general.addEntry(entries.startBooleanToggle(
+						Text.translatable("debugging-12111.config.disconnectDebug.enabled"),
+						working.disconnectDebug.enabled)
+				.setDefaultValue(true)
+				.setTooltip(Text.translatable("debugging-12111.config.disconnectDebug.enabled.tooltip"))
+				.setSaveConsumer(value -> working.disconnectDebug.enabled = value)
+				.build());
 
 		ConfigCategory erd = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.entityRenderDebugger"));
 		erd.addEntry(entries.startBooleanToggle(

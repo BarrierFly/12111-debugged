@@ -55,6 +55,7 @@ public final class DebuggedConfig {
 	public LitematicaEasyPlaceNotifyConfig litematicaEasyPlaceNotify = new LitematicaEasyPlaceNotifyConfig();
 	public ViaFabricAutoDebugConfig viaFabricAutoDebug = new ViaFabricAutoDebugConfig();
 	public ViaFabricAutoWaitConfig viaFabricAutoWait = new ViaFabricAutoWaitConfig();
+	public DisconnectDebugConfig disconnectDebug = new DisconnectDebugConfig();
 
 	// ------------------------------------------------------------------ access
 
@@ -190,6 +191,9 @@ public final class DebuggedConfig {
 		if (this.viaFabricAutoWait == null) {
 			this.viaFabricAutoWait = new ViaFabricAutoWaitConfig();
 		}
+		if (this.disconnectDebug == null) {
+			this.disconnectDebug = new DisconnectDebugConfig();
+		}
 		this.entityRenderDebugger.normalize();
 		this.processDetails.normalize();
 		this.fireworkUseMonitor.normalize();
@@ -197,6 +201,7 @@ public final class DebuggedConfig {
 		this.litematicaEasyPlaceNotify.normalize();
 		this.viaFabricAutoDebug.normalize();
 		this.viaFabricAutoWait.normalize();
+		this.disconnectDebug.normalize();
 	}
 
 	@Override
@@ -211,7 +216,8 @@ public final class DebuggedConfig {
 				+ ", slotClickDebug=" + slotClickDebug
 				+ ", litematicaEasyPlaceNotify=" + litematicaEasyPlaceNotify
 				+ ", viaFabricAutoDebug=" + viaFabricAutoDebug
-				+ ", viaFabricAutoWait=" + viaFabricAutoWait + "}";
+				+ ", viaFabricAutoWait=" + viaFabricAutoWait
+				+ ", disconnectDebug=" + disconnectDebug + "}";
 	}
 
 	// ------------------------------------------------------------------ section types
@@ -525,6 +531,24 @@ public final class DebuggedConfig {
 		@Override
 		public String toString() {
 			return "ViaFabricAutoWaitConfig{enabled=" + enabled + ", timeoutSeconds=" + timeoutSeconds + "}";
+		}
+	}
+
+	/** Options of the disconnect debug feature (disconnect signals and timing on the disconnect screen). */
+	public static final class DisconnectDebugConfig extends FeatureConfig {
+		@Override
+		public DisconnectDebugConfig copy() {
+			DisconnectDebugConfig copy = new DisconnectDebugConfig();
+			copy.enabled = this.enabled;
+			return copy;
+		}
+
+		public void normalize() {
+		}
+
+		@Override
+		public String toString() {
+			return "DisconnectDebugConfig{enabled=" + enabled + "}";
 		}
 	}
 }

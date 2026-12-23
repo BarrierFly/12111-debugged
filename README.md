@@ -16,6 +16,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 | Litematica 进入轻松放置模式时提示切换来源（可选，第三方集成） | 本 mod 新增 | `people.fly.client.litematicaeasyplace` | `litematicaEasyPlaceNotify.enabled`（`chatMessage` / `logReason`） |
 | ViaFabric auto 模式版本不符时显示检测结果与决定依据（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricaoutodebug` | `viaFabricAutoDebug.enabled`（`appendToDisconnectScreen` / `chatMessage` / `logMessage` / `decisionTtlSeconds`） |
 | ViaFabric auto 模式检测未完成时在连接界面提示并等待检测完成（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricautowait` | `viaFabricAutoWait.enabled`（`timeoutSeconds`） |
+| 断线调试详情（断线页面显示断开信号与耗时） | 无（新增） | `people.fly.client.disconnectdebug` | `disconnectDebug.enabled` |
 
 > 最后三个功能仅在安装对应第三方 mod（Litematica + MaLiLib / ViaFabric + ViaVersion）时才会应用相关 mixin；未安装时插件会跳过这些 mixin，不影响其余功能。配置框架按便于扩展的方式设计（见下文）。
 
@@ -23,7 +24,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 
 - `fabric.mod.json` 只登记统一的入口点：
   - `main`：`people.fly.OneTwoOneOneOneDebugged`（加载/创建统一配置、记录日志，并初始化 `FireworkUseMonitor`）
-  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 11 个功能模块）
+  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 12 个功能模块）
   - `modmenu`：`people.fly.client.config.ModMenuIntegration`（可选，仅安装了 Mod Menu 时由 Mod Menu 加载）
 - 各功能保留原有 package 与独立 mixin 配置，全部在 `fabric.mod.json` 的 `mixins` 数组中登记为 `client` 环境：
   - `entity_render_debugger.mixins.json`
@@ -37,6 +38,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   - `litematica_easy_place.client.mixins.json`（mixin plugin `LitematicaEasyPlaceMixinPlugin` 仅在安装 `litematica` 且安装 `malilib` 时应用 `ConfigBooleanMixin`，目标为 `fi.dy.masa.malilib.config.options.ConfigBoolean`）
   - `viafabric_auto_debug.client.mixins.json`（mixin plugin `ViaFabricAutoDebugMixinPlugin`：`AbstractFabricVersionProviderMixin` / `ProtocolUtilsMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用，`ProtocolAutoDetectorMixin` 在 `viafabric-mc12111` 且 `viaversion` 已加载时应用，两个原版断开处理器 mixin `ClientLoginNetworkHandlerMixin` / `ClientCommonNetworkHandlerMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用）
   - `viafabric_auto_wait.client.mixins.json`（复用 `ViaFabricAutoDebugMixinPlugin`，在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用原版 `ConnectScreenAccessor`，用于在连接界面读写 `ConnectScreen.status`）
+  - `disconnect_debug.client.mixins.json`（`ClientConnectionSignalMixin` / `ClientConnectionAccessor` / `ClientConnectionTimingMixin` / `MinecraftClientTimingMixin` / `ClientCommonNetworkHandlerTimingMixin` / `ClientLoginNetworkHandlerDisconnectMixin` / `DisconnectedScreenMixin` / `ScreenAccessor`，全部位于 `client` 列表）
 - 所有 mixin/事件处理器都会在运行时读取统一配置的 `enabled` 开关：关闭某功能后相关挂钩直接走原版逻辑（no-op），无需重启即可通过配置界面切换；`entity-sync-debug` 的命令在关闭时会提示功能已禁用。
 - `gl-error-chat` 与新增的 `process-details`、`firework-use-monitor` 的 Java 代码均由 Mojmap 翻译为 Yarn 映射（mixin 注解目标已改为 Yarn 名称，由 Loom 重映射为 intermediary）；`gl-error-chat` 的 4 个 Java 文件保留了 LGPL-3.0 文件头；`shader-fallback` 的 `zh_cn.json` 已为正常的 UTF-8 中文。
 - `process-details` 的可选 Xaero 集成通过 `modCompileOnly files("libs/xaeroworldmap-fabric-1.21.11-1.40.16.jar")` 与 `modCompileOnly files("libs/xaerolib-fabric-1.21.11-1.1.15.jar")` 编译；Xaero jar 为 All Rights Reserved，不入库、不打包进 jar，需自行放入 `libs/`（见“构建”）。
@@ -102,6 +104,9 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   "viaFabricAutoWait": {
     "enabled": true,
     "timeoutSeconds": 60
+  },
+  "disconnectDebug": {
+    "enabled": true
   }
 }
 ```
@@ -118,6 +123,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - `litematicaEasyPlaceNotify` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`chatMessage` 默认 `true`（聊天栏提示）；`logReason` 默认 `true`（写入日志）。关闭 `enabled` 后完全不检测、不提示、不写日志。
 - `viaFabricAutoDebug` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`appendToDisconnectScreen` 默认 `true`（追加到断开界面原因文本）；`chatMessage` 默认 `true`（聊天栏提示，断开时入队、下次进入世界后补发）；`logMessage` 默认 `true`（WARN 日志）；`decisionTtlSeconds` 默认 `120`，加载时钳制到 `5..3600`。关闭 `enabled` 后不采集决策、不输出诊断。
 - `viaFabricAutoWait` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`timeoutSeconds` 默认 `60`，加载时钳制到 `1..300`。开启后在 ViaFabric auto 模式取服务端版本且检测尚未完成时，于连接界面显示等待提示并最多等待 `timeoutSeconds` 秒；关闭后恢复 ViaFabric 原逻辑（`getNow` 立即返回 `null`）。
+- `disconnectDebug` 为新增功能段：`enabled` 总开关（默认 `true`）。开启后在原版断线页面显示两块调试信息：一是本次断连期间收到的所有断开信号（服务器 Disconnect/LoginDisconnect/ServerTransfer 包、通道失效、TCP RST、读取超时、通道关闭、传输/解码/数据包异常、客户端请求关闭连接等）。原版会跳过的数据包异常也会保留，进入断线页面后继续收到的信号会继续追加显示（绿色标注）；`channelInactive` 只能证明 Netty 通道失效，不能单独证明 TCP FIN 或 RST。二是从首个事件到进入断线页面期间各阶段的累计与相邻阶段耗时，进入断线页面首帧渲染后固定不再更新。仅在连接类型为登录/配置/游玩阶段（非服务器列表 ping）时记录。原版记录的断开原因不会改变。
 - 修改 `debugging-12111.json` 后可在下次启动时生效；通过配置界面保存会立即更新内存中的配置并写入文件。
 
 ### 可选图形配置界面（Mod Menu + Cloth Config）
@@ -231,6 +237,13 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - 界面更新：`ConnectScreenAccessor`（`@Mixin(ConnectScreen.class)`，`@Accessor("status")` 读写私有 `status` 字段）注册在独立的 `viafabric_auto_wait.client.mixins.json` 中；从网络线程通过 `MinecraftClient.execute` 在客户端线程更新界面，不直接跨线程渲染。
 - 配置与界面：独立配置段 `viaFabricAutoWait`（`enabled` 默认 `true`，`timeoutSeconds` 默认 `60`，`normalize()` 钳制到 `1..300`）；Cloth Config 的“通用”分类新增总开关，新增“ViaFabric auto 模式等待检测”分类配置 `timeoutSeconds`；`zh_cn.json` / `en_us.json` 提供对应本地化文本。关闭 `enabled` 后直接走原 `getNow` 逻辑（不等待、不改加载界面文本），无需重启。
 - 兼容性：与现有 ViaFabric 诊断采集共用同一个 `getNow` 重定向，等待完成后的实际结果会照常被 `ViaFabricAutoDebug.onAutoDetectNow` 记录为决策时结果，版本不符断开诊断继续有效；未安装 ViaFabric + ViaVersion 时 `viafabric_auto_wait.client.mixins.json` 中的 `ConnectScreenAccessor` 与重定向均不应用，不影响其他功能。
+
+### 12. 断线调试详情（`people.fly.client.disconnectdebug`，新增）
+
+- 注入点：客户端连接建立流程（`ClientConnection.addFlowControlHandler`）在 `splitter` 之前安装原始传输监听器 `RawSignalWatcher`，并在管线末尾（原版 `packet_handler` 之前）安装解码后数据包监听器 `PacketSignalWatcher`；`ClientConnectionSignalMixin`、`ClientConnectionAccessor`、`ClientConnectionTimingMixin`、`MinecraftClientTimingMixin`、`ClientCommonNetworkHandlerTimingMixin`、`ClientLoginNetworkHandlerDisconnectMixin`、`DisconnectedScreenMixin` 与 `ScreenAccessor` 记录断开流程。
+- 断开信号：服务器 `DisconnectS2CPacket` / `LoginDisconnectS2CPacket` / `ServerTransferS2CPacket`、通道失效（`channelInactive`）、TCP RST、读取超时、通道关闭、传输/解码/数据包异常、客户端请求关闭连接等；原版会跳过的数据包异常仍会记录，进入 `DisconnectedScreen` 后继续收到的信号仍会追加并以绿色标注。`channelInactive` 本身不能单独证明 TCP FIN。
+- 耗时阶段：从首个事件到进入断线页面期间记录捉异常、`handleDisconnection` 开始/结束、客户端清理步骤（取消任务、卸载世界、`MinecraftClient.onDisconnected`、卸载黑名单、停止录制、停止流程）及断线页面显示步骤的累计与相邻阶段耗时；只显示本次流程实际执行到的阶段，未执行/不适用的步骤不会伪造耗时（例如登录阶段不经过 play 专属的 `MinecraftClient.disconnect` 清理流程）。在 `DisconnectedScreen` 首帧开始渲染时冻结不再更新，并在日志输出摘要。
+- 仅在连接类型为登录/配置/游玩阶段时记录，不追踪服务器列表 ping 连接；仅附加显示信息，不改变原版断开原因与断开行为。关闭 `disconnectDebug.enabled` 后不追踪、不显示。
 
 ## 构建
 
