@@ -52,6 +52,7 @@ public final class DebuggedConfig {
 	public ProcessDetailsConfig processDetails = new ProcessDetailsConfig();
 	public FireworkUseMonitorConfig fireworkUseMonitor = new FireworkUseMonitorConfig();
 	public SlotClickDebugConfig slotClickDebug = new SlotClickDebugConfig();
+	public ForwardStateNotifyConfig forwardStateNotify = new ForwardStateNotifyConfig();
 	public LitematicaEasyPlaceNotifyConfig litematicaEasyPlaceNotify = new LitematicaEasyPlaceNotifyConfig();
 	public ViaFabricAutoDebugConfig viaFabricAutoDebug = new ViaFabricAutoDebugConfig();
 	public ViaFabricAutoWaitConfig viaFabricAutoWait = new ViaFabricAutoWaitConfig();
@@ -182,6 +183,9 @@ public final class DebuggedConfig {
 		if (this.slotClickDebug == null) {
 			this.slotClickDebug = new SlotClickDebugConfig();
 		}
+		if (this.forwardStateNotify == null) {
+			this.forwardStateNotify = new ForwardStateNotifyConfig();
+		}
 		if (this.litematicaEasyPlaceNotify == null) {
 			this.litematicaEasyPlaceNotify = new LitematicaEasyPlaceNotifyConfig();
 		}
@@ -198,6 +202,7 @@ public final class DebuggedConfig {
 		this.processDetails.normalize();
 		this.fireworkUseMonitor.normalize();
 		this.slotClickDebug.normalize();
+		this.forwardStateNotify.normalize();
 		this.litematicaEasyPlaceNotify.normalize();
 		this.viaFabricAutoDebug.normalize();
 		this.viaFabricAutoWait.normalize();
@@ -214,6 +219,7 @@ public final class DebuggedConfig {
 				+ ", processDetails=" + processDetails
 				+ ", fireworkUseMonitor=" + fireworkUseMonitor
 				+ ", slotClickDebug=" + slotClickDebug
+				+ ", forwardStateNotify=" + forwardStateNotify
 				+ ", litematicaEasyPlaceNotify=" + litematicaEasyPlaceNotify
 				+ ", viaFabricAutoDebug=" + viaFabricAutoDebug
 				+ ", viaFabricAutoWait=" + viaFabricAutoWait
@@ -425,6 +431,35 @@ public final class DebuggedConfig {
 			return "SlotClickDebugConfig{enabled=" + enabled + ", yellowColor=" + yellowColor
 					+ ", greenColor=" + greenColor + ", highlightDurationMs=" + highlightDurationMs
 					+ ", warnOnMismatch=" + warnOnMismatch + "}";
+		}
+	}
+
+	/**
+	 * Options of the forward-state interruption notification: reports when the vanilla forward
+	 * key binding changes from pressed to not pressed (the player released it, a screen cleared
+	 * the key bindings, or another mod changed it), together with the keys held at that moment.
+	 * Being blocked by blocks or entities does not change the key binding and is not reported.
+	 */
+	public static final class ForwardStateNotifyConfig extends FeatureConfig {
+		public boolean chatMessage = true;
+		public boolean logReason = true;
+
+		@Override
+		public ForwardStateNotifyConfig copy() {
+			ForwardStateNotifyConfig copy = new ForwardStateNotifyConfig();
+			copy.enabled = this.enabled;
+			copy.chatMessage = this.chatMessage;
+			copy.logReason = this.logReason;
+			return copy;
+		}
+
+		public void normalize() {
+		}
+
+		@Override
+		public String toString() {
+			return "ForwardStateNotifyConfig{enabled=" + enabled + ", chatMessage=" + chatMessage
+					+ ", logReason=" + logReason + "}";
 		}
 	}
 

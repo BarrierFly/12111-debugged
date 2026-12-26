@@ -7,6 +7,7 @@ import dev.processdetails.ProcessDetails;
 import me.zcode.entity_render_debugger.EntityRenderDebugger;
 import net.fabricmc.api.ClientModInitializer;
 import people.fly.client.disconnectdebug.DisconnectDebugClient;
+import people.fly.client.forwardstate.ForwardStateNotifyClient;
 import people.fly.client.litematicaeasyplace.LitematicaEasyPlaceClient;
 import people.fly.client.slotdebug.SlotClickDebugClient;
 import people.fly.client.viafabricaoutodebug.ViaFabricAutoDebugClient;
@@ -48,6 +49,9 @@ public class OneTwoOneOneOneDebuggedClient implements ClientModInitializer {
 
 		// Inventory slot click/pickup highlight and mismatch warning
 		new SlotClickDebugClient().onInitializeClient();
+
+		// Forward state interruption notification (forward key released / screen opened / mod change)
+		new ForwardStateNotifyClient().onInitializeClient();
 
 		// Optional Litematica integration: report why easy place mode was turned on
 		new LitematicaEasyPlaceClient().onInitializeClient();

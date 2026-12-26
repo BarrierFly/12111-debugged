@@ -1,18 +1,16 @@
 package people.fly.client.litematicaeasyplace;
 
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import people.fly.client.chat.PendingChatQueue;
+import people.fly.client.input.PressedKeys;
 import people.fly.config.DebuggedConfig;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -134,7 +132,7 @@ public final class LitematicaEasyPlaceNotifier {
 
 	private static void reportEntered(Trigger trigger, DebuggedConfig.LitematicaEasyPlaceNotifyConfig config) {
 		// Snapshot the keys at the moment the mode changes; the messages may be delivered later from the queue.
-		List<String> pressedKeys = capturePressedKeys();
+		List<String> pressedKeys = PressedKeys.capture();
 		if (config.logReason) {
 			LOGGER.info("[debugging-12111] Litematica easy place mode enabled (easyPlaceMode: false -> true); trigger: {}; pressed keys: {}",
 					trigger.english(), pressedKeys.isEmpty() ? "none" : String.join(", ", pressedKeys));
@@ -144,52 +142,9 @@ public final class LitematicaEasyPlaceNotifier {
 			MutableText message = Text.translatable("debugging-12111.litematicaEasyPlace.message.entered", trigger.toText());
 			PENDING_CHAT.sendOrQueue(client, message);
 			MutableText keysMessage = Text.translatable("debugging-12111.litematicaEasyPlace.message.pressedKeys",
-					formatPressedKeys(pressedKeys));
+					PressedKeys.format(pressedKeys, "debugging-12111.litematicaEasyPlace.pressedKeys.none"));
 			PENDING_CHAT.sendOrQueue(client, keysMessage);
 		}
-	}
-
-	/** Reads all keyboard keys and mouse buttons currently held down, in GLFW code order. */
-	private static List<String> capturePressedKeys() {
-		try {
-			MinecraftClient client = MinecraftClient.getInstance();
-			if (client == null || !client.isOnThread() || client.getWindow() == null) {
-				return List.of();
-			}
-			long handle = client.getWindow().getHandle();
-			if (handle == 0L) {
-				return List.of();
-			}
-			List<String> keys = new ArrayList<>();
-			for (int key = GLFW.GLFW_KEY_SPACE; key <= GLFW.GLFW_KEY_LAST; key++) {
-				if (GLFW.glfwGetKey(handle, key) == GLFW.GLFW_PRESS) {
-					keys.add(InputUtil.Type.KEYSYM.createFromCode(key).getLocalizedText().getString());
-				}
-			}
-			for (int button = GLFW.GLFW_MOUSE_BUTTON_1; button <= GLFW.GLFW_MOUSE_BUTTON_LAST; button++) {
-				if (GLFW.glfwGetMouseButton(handle, button) == GLFW.GLFW_PRESS) {
-					keys.add(InputUtil.Type.MOUSE.createFromCode(button).getLocalizedText().getString());
-				}
-			}
-			return keys;
-		} catch (Throwable t) {
-			LOGGER.debug("Failed to read currently pressed keys", t);
-			return List.of();
-		}
-	}
-
-	private static MutableText formatPressedKeys(List<String> keys) {
-		if (keys.isEmpty()) {
-			return Text.translatable("debugging-12111.litematicaEasyPlace.pressedKeys.none");
-		}
-		MutableText result = Text.literal("");
-		for (int i = 0; i < keys.size(); i++) {
-			if (i > 0) {
-				result.append(Text.literal(", "));
-			}
-			result.append(Text.literal(keys.get(i)));
-		}
-		return result;
 	}
 
 	/** Classifies the call stack that performed the false -> true transition. */

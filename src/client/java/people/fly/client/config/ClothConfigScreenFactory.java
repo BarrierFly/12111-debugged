@@ -93,6 +93,13 @@ final class ClothConfigScreenFactory {
 				.setSaveConsumer(value -> working.slotClickDebug.enabled = value)
 				.build());
 		general.addEntry(entries.startBooleanToggle(
+						Text.translatable("debugging-12111.config.forwardStateNotify.enabled"),
+						working.forwardStateNotify.enabled)
+				.setDefaultValue(true)
+				.setTooltip(Text.translatable("debugging-12111.config.forwardStateNotify.enabled.tooltip"))
+				.setSaveConsumer(value -> working.forwardStateNotify.enabled = value)
+				.build());
+		general.addEntry(entries.startBooleanToggle(
 						Text.translatable("debugging-12111.config.litematicaEasyPlaceNotify.enabled"),
 						working.litematicaEasyPlaceNotify.enabled)
 				.setDefaultValue(true)
@@ -230,6 +237,22 @@ final class ClothConfigScreenFactory {
 						: Optional.of(Text.translatable("debugging-12111.config.slotClickDebug.colorInvalid")))
 				.setTooltip(Text.translatable("debugging-12111.config.slotClickDebug.greenColor.tooltip"))
 				.setSaveConsumer(value -> working.slotClickDebug.greenColor = value)
+				.build());
+
+		ConfigCategory fsn = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.forwardStateNotify"));
+		fsn.addEntry(entries.startBooleanToggle(
+						Text.translatable("debugging-12111.config.forwardStateNotify.chatMessage"),
+						working.forwardStateNotify.chatMessage)
+				.setDefaultValue(true)
+				.setTooltip(Text.translatable("debugging-12111.config.forwardStateNotify.chatMessage.tooltip"))
+				.setSaveConsumer(value -> working.forwardStateNotify.chatMessage = value)
+				.build());
+		fsn.addEntry(entries.startBooleanToggle(
+						Text.translatable("debugging-12111.config.forwardStateNotify.logReason"),
+						working.forwardStateNotify.logReason)
+				.setDefaultValue(true)
+				.setTooltip(Text.translatable("debugging-12111.config.forwardStateNotify.logReason.tooltip"))
+				.setSaveConsumer(value -> working.forwardStateNotify.logReason = value)
 				.build());
 
 		ConfigCategory lep = builder.getOrCreateCategory(Text.translatable("debugging-12111.config.category.litematicaEasyPlaceNotify"));

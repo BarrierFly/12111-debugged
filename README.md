@@ -1,7 +1,7 @@
 # debugging-12111
 
 Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整合 mod（mod id `debugging-12111`）。
-目前已整合以下 7 个已有调试 mod 的功能，并新增物品栏槽位点击/取放高亮与不一致警告，以及三个针对第三方 mod 的可选功能（Litematica 轻松放置切换原因提示、ViaFabric auto 模式版本不符诊断、ViaFabric auto 模式检测未完成时等待检测），统一到一份 JSON 配置（可选 Mod Menu / Cloth Config 图形界面）：
+目前已整合以下 7 个已有调试 mod 的功能，并新增物品栏槽位点击/取放高亮与不一致警告、前进状态中断提示，以及三个针对第三方 mod 的可选功能（Litematica 轻松放置切换原因提示、ViaFabric auto 模式版本不符诊断、ViaFabric auto 模式检测未完成时等待检测），统一到一份 JSON 配置（可选 Mod Menu / Cloth Config 图形界面）：
 
 | 功能 | 原项目 | 包名（保持原样） | 开关字段 |
 | --- | --- | --- | --- |
@@ -13,18 +13,19 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 | 过程详情（资源重载/世界保存/Xaero 加载详情 + 文本管线自检） | `process-details`（由 Mojmap 翻译为 Yarn） | `dev.processdetails` | `processDetails.enabled`（子开关 `reloadDetails` / `worldSaveDetails` / `xaeroDetails`） |
 | 烟花使用监控（仅客户端观察生效；服务端来源检测按 1.1.1 关闭） | `firework-use-monitor`（由 Mojmap 翻译为 Yarn） | `com.fireworkmonitor` | `fireworkUseMonitor.enabled`（`mode` 保留字段，当前不影响客户端观察） |
 | 物品栏槽位点击/取放高亮与不一致警告（新增） | 本 mod 新增 | `people.fly.client.slotdebug` | `slotClickDebug.enabled`（`yellowColor` / `greenColor` / `highlightDurationMs` / `warnOnMismatch`） |
+| 前进状态中断提示（新增） | 本 mod 新增 | `people.fly.client.forwardstate` | `forwardStateNotify.enabled`（`chatMessage` / `logReason`） |
 | Litematica 进入轻松放置模式时提示切换来源（可选，第三方集成） | 本 mod 新增 | `people.fly.client.litematicaeasyplace` | `litematicaEasyPlaceNotify.enabled`（`chatMessage` / `logReason`） |
 | ViaFabric auto 模式版本不符时显示检测结果与决定依据（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricaoutodebug` | `viaFabricAutoDebug.enabled`（`appendToDisconnectScreen` / `chatMessage` / `logMessage` / `decisionTtlSeconds`） |
 | ViaFabric auto 模式检测未完成时在连接界面提示并等待检测完成（可选，第三方集成） | 本 mod 新增 | `people.fly.client.viafabricautowait` | `viaFabricAutoWait.enabled`（`timeoutSeconds`） |
 | 断线调试详情（断线页面显示断开信号与耗时） | 无（新增） | `people.fly.client.disconnectdebug` | `disconnectDebug.enabled` |
 
-> 最后三个功能仅在安装对应第三方 mod（Litematica + MaLiLib / ViaFabric + ViaVersion）时才会应用相关 mixin；未安装时插件会跳过这些 mixin，不影响其余功能。配置框架按便于扩展的方式设计（见下文）。
+> 三个可选第三方集成功能（Litematica 轻松放置提示、ViaFabric auto 模式诊断与等待检测）仅在安装对应第三方 mod（Litematica + MaLiLib / ViaFabric + ViaVersion）时才会应用相关 mixin；未安装时插件会跳过这些 mixin，不影响其余功能。配置框架按便于扩展的方式设计（见下文）。
 
 ## 入口与集成方式
 
 - `fabric.mod.json` 只登记统一的入口点：
   - `main`：`people.fly.OneTwoOneOneOneDebugged`（加载/创建统一配置、记录日志，并初始化 `FireworkUseMonitor`）
-  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 12 个功能模块）
+  - `client`：`people.fly.client.OneTwoOneOneOneDebuggedClient`（依次初始化 13 个功能模块）
   - `modmenu`：`people.fly.client.config.ModMenuIntegration`（可选，仅安装了 Mod Menu 时由 Mod Menu 加载）
 - 各功能保留原有 package 与独立 mixin 配置，全部在 `fabric.mod.json` 的 `mixins` 数组中登记为 `client` 环境：
   - `entity_render_debugger.mixins.json`
@@ -35,6 +36,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   - `process-details.mixins.json`（mixin plugin `ProcessDetailsMixinPlugin` 按 Xaero's World Map 是否安装门控 `mixin/xaero/*`）
   - `firework_use_monitor.mixins.json`（**服务端来源检测按 `firework-use-monitor` 1.1.1 保持关闭**：`mixins` 数组为空，6 个服务端 common mixin 源码保留但不注册；`client` 中的两个客户端观察 mixin 仍启用，仅客户端观察生效）
   - `slot_click_debug.client.mixins.json`（`HandledScreenMixin` / `HandledScreenAccessor` / `CreativeInventoryScreenMixin` / `ClientPlayerInteractionManagerMixin`，全部位于 `client` 列表）
+  - `forward_state_notify.client.mixins.json`（`KeyBindingMixin`，位于 `client` 列表，挂钩 `KeyBinding.setPressed(Z)` 的 HEAD 观察原版前进键绑定状态）
   - `litematica_easy_place.client.mixins.json`（mixin plugin `LitematicaEasyPlaceMixinPlugin` 仅在安装 `litematica` 且安装 `malilib` 时应用 `ConfigBooleanMixin`，目标为 `fi.dy.masa.malilib.config.options.ConfigBoolean`）
   - `viafabric_auto_debug.client.mixins.json`（mixin plugin `ViaFabricAutoDebugMixinPlugin`：`AbstractFabricVersionProviderMixin` / `ProtocolUtilsMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用，`ProtocolAutoDetectorMixin` 在 `viafabric-mc12111` 且 `viaversion` 已加载时应用，两个原版断开处理器 mixin `ClientLoginNetworkHandlerMixin` / `ClientCommonNetworkHandlerMixin` 在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用）
   - `viafabric_auto_wait.client.mixins.json`（复用 `ViaFabricAutoDebugMixinPlugin`，在 `(viafabric || viafabric-mc12111)` 且 `viaversion` 已加载时应用原版 `ConnectScreenAccessor`，用于在连接界面读写 `ConnectScreen.status`）
@@ -89,6 +91,11 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
     "highlightDurationMs": 100,
     "warnOnMismatch": true
   },
+  "forwardStateNotify": {
+    "enabled": true,
+    "chatMessage": true,
+    "logReason": true
+  },
   "litematicaEasyPlaceNotify": {
     "enabled": true,
     "chatMessage": true,
@@ -120,6 +127,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - 新增段缺省时自动使用默认值；`processDetails` 的 `reloadDetails` / `worldSaveDetails` / `xaeroDetails` 分别控制资源重载详情、退出单人世界保存详情与 Xaero 世界地图加载详情（关闭后对应渲染/追踪逻辑 no-op；`xaeroDetails` 关闭时恢复 Xaero 原版加载界面）。
 - `fireworkUseMonitor.mode` 字段保留以兼容旧配置（可选 `QUIET` / `NETWORK` / `ALL`，非法值归一化为 `QUIET`，原 `fireworkusemonitor.mode` 系统属性 / `FIREWORKUSEMONITOR_MODE` 环境变量仍可设置）；但按 `firework-use-monitor` 1.1.1 的设定，服务端来源检测已关闭（common mixin 不注册、源码保留），当前只有客户端观察生效，因此 `mode` 目前不影响任何行为。关闭 `enabled` 后客户端观察 no-op。
 - `slotClickDebug` 为新增功能段：`enabled` 总开关；`yellowColor` / `greenColor` 为 `#AARRGGBB` 字符串（也接受 `#RRGGBB`、`0xAARRGGBB`、`0xRRGGBB` 和裸 6/8 位十六进制，非法值在 `normalize()` 时恢复为默认 `#FFFFFF00` / `#FF00FF00`）；`highlightDurationMs` 默认 `100`，加载时钳制到 `0..60000`；`warnOnMismatch` 默认 `true`。关闭 `enabled` 后不追踪、不绘制高亮、不警告。
+- `forwardStateNotify` 为新增功能段：`enabled` 总开关（默认 `true`）；`chatMessage` 默认 `true`（聊天栏提示）；`logReason` 默认 `true`（写入日志）。开启后监听原版前进键绑定的“按下 → 未按下”变化：玩家松开前进键、界面打开（原版 `MinecraftClient.setScreen` 会调用 `KeyBinding.unpressAll()` 清除全部按键状态）或其他模组直接改动前进键都会提示，并显示中断瞬间当前正按下的所有键盘按键与鼠标按键；被方块或实体阻挡而无法前进不会改变前进键状态，因此不会触发。关闭 `enabled` 后不检测、不提示、不写日志。
 - `litematicaEasyPlaceNotify` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`chatMessage` 默认 `true`（聊天栏提示）；`logReason` 默认 `true`（写入日志）。关闭 `enabled` 后完全不检测、不提示、不写日志。
 - `viaFabricAutoDebug` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`appendToDisconnectScreen` 默认 `true`（追加到断开界面原因文本）；`chatMessage` 默认 `true`（聊天栏提示，断开时入队、下次进入世界后补发）；`logMessage` 默认 `true`（WARN 日志）；`decisionTtlSeconds` 默认 `120`，加载时钳制到 `5..3600`。关闭 `enabled` 后不采集决策、不输出诊断。
 - `viaFabricAutoWait` 为可选第三方集成段：`enabled` 总开关（默认 `true`）；`timeoutSeconds` 默认 `60`，加载时钳制到 `1..300`。开启后在 ViaFabric auto 模式取服务端版本且检测尚未完成时，于连接界面显示等待提示并最多等待 `timeoutSeconds` 秒；关闭后恢复 ViaFabric 原逻辑（`getNow` 立即返回 `null`）。
@@ -206,7 +214,7 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
   2. `热键切换`：栈中出现 `fi.dy.masa.malilib.hotkeys.*`（`KeyCallbackToggleBooleanConfigWithMessage` / `KeyCallbackToggleBoolean` 等）、`fi.dy.masa.malilib.event.InputEventHandler` 或 `fi.dy.masa.litematica.event.KeyCallbacks`；并通过反射读取 `fi.dy.masa.litematica.config.Hotkeys.EASY_PLACE_TOGGLE` 的 `getKeybind().getKeysDisplayString()` 显示当前按键（未绑定/读取失败时显示 `hotkey (easyPlaceToggle)`）。
   3. `配置界面`：栈中出现 `fi.dy.masa.litematica.gui.*`、`fi.dy.masa.malilib.gui.*`、`fi.dy.masa.malilib.config.gui.*`，或类名包含 `BooleanEntry` / `ConfigTypeWrapper`（malilib 的 `ConfigButtonBoolean`、`WidgetConfigOption*`、`GuiConfigsBase`、Litematica `GuiConfigs` 等）。
   4. `其他模组调用 X`：取第一个不属于 JDK、原版 Minecraft、Fabric API、Mixin、malilib/Litematica、本 mod 的栈帧，显示 `类名.方法名`（lambda 类名去掉 `$$Lambda...` 后缀）；若全部属于上述范围则显示“未知来源”。
-- 输出：进入轻松放置模式时向客户端聊天栏发送两条本地化消息：第一条为触发来源（`[debugging-12111] Litematica 已进入轻松放置模式，原因：...` / 英文对应文本），第二条为切换瞬间当前正按下的所有键位（键盘 `GLFW_KEY_SPACE..GLFW_KEY_LAST` 与鼠标 `GLFW_MOUSE_BUTTON_1..GLFW_MOUSE_BUTTON_LAST`，通过 `GLFW.glfwGetKey` / `GLFW.glfwGetMouseButton` 读取，使用 `InputUtil.Type.KEYSYM` / `InputUtil.Type.MOUSE` 的本地化名称，以 `, ` 分隔，无按键时为“无”/`none`）；键位在切换瞬间快照，消息内容不随补发时间变化。同时写 INFO 日志（英文描述，含来源与 `pressed keys`）。若切换时没有玩家/不在世界中（例如启动时加载配置），两条消息按顺序进入有界待发队列（`PendingChatQueue`），在客户端 `END_CLIENT_TICK` 检测到玩家已进入世界后补发。非客户端线程触发时无法调用 GLFW，键位列表为空，消息同样排队到客户端线程发送。
+- 输出：进入轻松放置模式时向客户端聊天栏发送两条本地化消息：第一条为触发来源（`[debugging-12111] Litematica 已进入轻松放置模式，原因：...` / 英文对应文本），第二条为切换瞬间当前正按下的所有键位（键盘 `GLFW_KEY_SPACE..GLFW_KEY_LAST` 与鼠标 `GLFW_MOUSE_BUTTON_1..GLFW_MOUSE_BUTTON_LAST`，通过 `GLFW.glfwGetKey` / `GLFW.glfwGetMouseButton` 读取，使用 `InputUtil.Type.KEYSYM` / `InputUtil.Type.MOUSE` 的本地化名称，以 `, ` 分隔，无按键时为“无”/`none`）；键位在切换瞬间快照，消息内容不随补发时间变化。同时写 INFO 日志（英文描述，含来源与 `pressed keys`）。若切换时没有玩家/不在世界中（例如启动时加载配置），两条消息按顺序进入有界待发队列（`PendingChatQueue`），在客户端 `END_CLIENT_TICK` 检测到玩家已进入世界后补发。非客户端线程触发时无法调用 GLFW，键位列表为空，消息同样排队到客户端线程发送。键位读取与格式化由 `people.fly.client.input.PressedKeys` 统一实现，前进状态中断提示也使用同一工具。
 - 门控：`LitematicaEasyPlaceMixinPlugin` 仅在 `FabricLoader.isModLoaded("litematica") && isModLoaded("malilib")` 时应用 mixin；目标类与字段全部通过字符串/反射访问，不需要编译期依赖 Litematica/malilib。第三方目标的注入使用 `require = 0`：若未来 malilib 版本改动导致方法描述符不匹配，Mixin 只记录警告并跳过该注入，不会使游戏崩溃。关闭 `litematicaEasyPlaceNotify.enabled` 后不检测、不提示、不写日志。
 
 ### 10. ViaFabric auto 模式版本不符诊断（`people.fly.client.viafabricaoutodebug`，可选第三方集成，新增）
@@ -244,6 +252,18 @@ Minecraft **1.21.11**（Fabric，Yarn `1.21.11+build.6`）的客户端调试整�
 - 断开信号：服务器 `DisconnectS2CPacket` / `LoginDisconnectS2CPacket` / `ServerTransferS2CPacket`、通道失效（`channelInactive`）、TCP RST、读取超时、通道关闭、传输/解码/数据包异常、客户端请求关闭连接等；原版会跳过的数据包异常仍会记录，进入 `DisconnectedScreen` 后继续收到的信号仍会追加并以绿色标注。`channelInactive` 本身不能单独证明 TCP FIN。
 - 耗时阶段：从首个事件到进入断线页面期间记录捉异常、`handleDisconnection` 开始/结束、客户端清理步骤（取消任务、卸载世界、`MinecraftClient.onDisconnected`、卸载黑名单、停止录制、停止流程）及断线页面显示步骤的累计与相邻阶段耗时；只显示本次流程实际执行到的阶段，未执行/不适用的步骤不会伪造耗时（例如登录阶段不经过 play 专属的 `MinecraftClient.disconnect` 清理流程）。在 `DisconnectedScreen` 首帧开始渲染时冻结不再更新，并在日志输出摘要。
 - 仅在连接类型为登录/配置/游玩阶段时记录，不追踪服务器列表 ping 连接；仅附加显示信息，不改变原版断开原因与断开行为。关闭 `disconnectDebug.enabled` 后不追踪、不显示。
+
+### 13. 前进状态中断提示（`people.fly.client.forwardstate`，新增）
+
+- 观察对象：原版前进键绑定（`MinecraftClient.options.forwardKey`）的按下状态。`KeyBindingMixin` 在 `KeyBinding.setPressed(Z)` 的 `HEAD` 调用 `ForwardStateNotifier`，此时字段尚未写入，可读到旧值；仅当该绑定就是前进键且状态由“按下”变为“未按下”时报告。
+- 触发原因分类（对报告时的 `new Throwable().getStackTrace()` 分类）：
+  1. `界面打开`：栈中出现 `MinecraftClient.setScreen`（原版在设置界面前调用 `KeyBinding.unpressAll()`），或出现 `KeyBinding.unpressAll` 但当前界面为空。显示界面标题与类名，例如 `界面打开（物品栏 / InventoryScreen）`；此时物理前进键通常仍被按住，正好可从“当前正按下的键位”看出来。
+  2. `松开前进键`：栈中出现 `Keyboard.onKey`、`Mouse.onMouseButton` 或 `KeyBinding.updatePressedStates`（界面关闭/鼠标锁定时的按键状态同步）。
+  3. `其他模组调用`：取第一个不属于 JDK、原版 Minecraft、Fabric API、Mixin、本 mod 的栈帧，显示 `类名.方法名`（lambda 类名去掉 `$$Lambda...` 后缀）。
+  4. `未知原因`：无法归类时。
+- 输出：向客户端聊天栏发送两条本地化消息：第一条为 `[debugging-12111] 前进状态已中断（前进键：%s），原因：%s`，第二条为中断瞬间当前正按下的所有键位（键盘 `GLFW_KEY_SPACE..GLFW_KEY_LAST` 与鼠标 `GLFW_MOUSE_BUTTON_1..GLFW_MOUSE_BUTTON_LAST`，通过 GLFW 原始状态读取，使用 `InputUtil.Type.KEYSYM` / `InputUtil.Type.MOUSE` 的本地化名称，以 `, ` 分隔，无按键时为“无”）；键位在中断瞬间快照，消息内容不随补发时间变化。同时写 INFO 日志（英文描述，含前进键名、原因与 `pressed keys`）。若中断时没有玩家/不在世界中，两条消息按顺序进入有界待发队列（`PendingChatQueue`），在客户端 `END_CLIENT_TICK` 检测到玩家已进入世界后补发。非客户端线程触发时无法调用 GLFW，键位列表为空，消息同样排队到客户端线程发送。
+- 与“被阻挡”的区别：方块/实体碰撞、贴边潜行、骑乘、鞘翅飞行等只影响实际位移，不改变前进键绑定状态，因此不会触发；只有松开前进键、界面打开清除按键状态或其他模组改动前进键时才会提示。
+- 关闭 `forwardStateNotify.enabled` 后不检测、不提示、不写日志。与 Litematica 轻松放置提示共用 `people.fly.client.input.PressedKeys` 读取/格式化当前按下的键位。
 
 ## 构建
 
