@@ -91,11 +91,9 @@ public final class ForwardStateNotifier {
 		}
 		if (config.chatMessage) {
 			MutableText message = Text.translatable("debugging-12111.forwardState.message.interrupted",
-					forwardKeyName, trigger.toText());
-			PENDING_CHAT.sendOrQueue(client, message);
-			MutableText keysMessage = Text.translatable("debugging-12111.forwardState.message.pressedKeys",
+					forwardKeyName, trigger.toText(),
 					PressedKeys.format(pressedKeys, "debugging-12111.forwardState.pressedKeys.none"));
-			PENDING_CHAT.sendOrQueue(client, keysMessage);
+			PENDING_CHAT.sendOrQueue(client, message);
 		}
 	}
 

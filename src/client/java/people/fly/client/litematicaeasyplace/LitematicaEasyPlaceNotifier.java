@@ -139,11 +139,10 @@ public final class LitematicaEasyPlaceNotifier {
 		}
 		if (config.chatMessage) {
 			MinecraftClient client = MinecraftClient.getInstance();
-			MutableText message = Text.translatable("debugging-12111.litematicaEasyPlace.message.entered", trigger.toText());
-			PENDING_CHAT.sendOrQueue(client, message);
-			MutableText keysMessage = Text.translatable("debugging-12111.litematicaEasyPlace.message.pressedKeys",
+			MutableText message = Text.translatable("debugging-12111.litematicaEasyPlace.message.entered",
+					trigger.toText(),
 					PressedKeys.format(pressedKeys, "debugging-12111.litematicaEasyPlace.pressedKeys.none"));
-			PENDING_CHAT.sendOrQueue(client, keysMessage);
+			PENDING_CHAT.sendOrQueue(client, message);
 		}
 	}
 
